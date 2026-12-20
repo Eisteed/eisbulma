@@ -3,7 +3,7 @@ node_modules
 .env
 .env.*
 !.env.example
-/inc/custom/
+/inc/custom/*.php
 /src/styles/custom/*
 !/src/styles/custom/_index.scss
 /src/js/custom/
