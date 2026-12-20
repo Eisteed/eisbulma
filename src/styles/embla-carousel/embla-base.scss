@@ -88,10 +88,10 @@ $embla-arrow-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy
         cursor: pointer;
         border-radius: 50%;
         border: 2px solid var(--bulma-primary);
-        background-color: #fff;
+        background-color: var(--bulma-scheme-main);
 
         &.is-active {
-            background-color: var(--bulma-primary-70);
+            background-color: var(--bulma-primary);
         }
     }
 
@@ -107,7 +107,7 @@ $embla-arrow-mask: url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.75);
+        background: rgba(var(--bulma-white-rgb), 0.75);
         background-position: center;
         background-size: cover;
         cursor: pointer;

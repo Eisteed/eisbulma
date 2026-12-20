@@ -6,6 +6,17 @@
  * @since 1.0.0
  */
 
+// WooCommerce has already loaded the session. Group variations by parent product.
+function eisbulma_cart_quantities()
+{
+    $quantities = [];
+    foreach (WC()->cart ? WC()->cart->get_cart() : [] as $item) {
+        $id = $item['product_id'];
+        $quantities[$id] = ($quantities[$id] ?? 0) + $item['quantity'];
+    }
+    return $quantities;
+}
+
 add_filter('woocommerce_loop_add_to_cart_link', function ($button, $product, $args) {
     if (is_admin() && ! wp_doing_ajax()) {
         return $button;
@@ -22,11 +33,7 @@ add_filter('woocommerce_loop_add_to_cart_link', function ($button, $product, $ar
 
     static $cart_quantities = null;
 
-    if ($cart_quantities === null) {
-        // Use cached cart data for better performance
-        $cart_data = EisBulma_Cart_Cache::get_cart_data();
-        $cart_quantities = $cart_data['quantities'];
-    }
+    $cart_quantities ??= eisbulma_cart_quantities();
 
     $product_id = $product->get_id();
     $quantity   = $cart_quantities[$product_id] ?? 0;
@@ -36,7 +43,7 @@ add_filter('woocommerce_loop_add_to_cart_link', function ($button, $product, $ar
 
     $classes = implode(' ', array_filter([
         'button',
-        'is-secondary',
+        'is-primary',
         'product_type_' . $product->get_type(),           // product_type_simple
         'add_to_cart_button',
         'ajax_add_to_cart',
@@ -58,19 +65,3 @@ add_filter('woocommerce_loop_add_to_cart_link', function ($button, $product, $ar
         esc_html($button_text)
     );
 }, 10, 3);
-
-
-add_action('wp_ajax_get_all_cart_quantities', 'get_all_cart_quantities');
-add_action('wp_ajax_nopriv_get_all_cart_quantities', 'get_all_cart_quantities');
-
-function get_all_cart_quantities()
-{
-    if (!isset($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], 'cart_quantity_nonce')) {
-        wp_send_json_error('Invalid nonce');
-    }
-
-    // Use cached cart data for better performance
-    $cart_data = EisBulma_Cart_Cache::get_cart_data();
-
-    wp_send_json_success($cart_data['quantities']);
-}

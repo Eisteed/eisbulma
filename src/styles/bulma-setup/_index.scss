@@ -1,24 +1,49 @@
+@use "sass:color";
+@use "sass:list";
 @use "colors";
 @use "size";
+@use "shapes";
+@use "spacing";
+@use "effects";
+@use "states";
+@use "forms";
+@use "content";
+@use "layers";
+@use "components";
 @use "breakpoints";
 @use "typography";
-@use "extensions";
 @use "navbar";
 @use "footer";
 
+// Only these additional colors generate Bulma palettes and helper classes.
 $custom-colors: (
-  "secondary": (colors.$secondary )
+  "secondary": colors.$secondary,
+  "tertiary": colors.$tertiary,
 );
 
-// Set every initial vars + add a custom secondary one
+// Configure Bulma before any component loads its utility modules.
 @forward "bulma/sass/utilities/initial-variables" with ($grey-dark: colors.$grey-dark,
   $grey-light: colors.$grey-light,
+  $grey-lighter: colors.$grey-lighter,
+  $scheme-h: color.channel(colors.$scheme-main, "hue", $space: hsl),
+  $scheme-s: color.channel(colors.$scheme-main, "saturation", $space: hsl),
+  $radius-small: shapes.$radius-small,
+  $radius: shapes.$radius,
+  $radius-medium: shapes.$radius-medium,
+  $radius-large: shapes.$radius-large,
+  $radius-rounded: shapes.$radius-rounded,
+  $block-spacing: spacing.$block-spacing,
+  $duration: effects.$duration,
+  $speed: effects.$speed,
+  $easing: effects.$easing,
   $size-1: size.$size-1,
   $size-2: size.$size-2,
   $size-3: size.$size-3,
   $size-4: size.$size-4,
   $size-5: size.$size-5,
   $size-6: size.$size-6,
+  $size-7: size.$size-7,
+  $aspect-ratios: size.$aspect-ratios,
   $gap: breakpoints.$gap,
 
   $tablet: breakpoints.$tablet,
@@ -29,58 +54,294 @@ $custom-colors: (
   $fullhd-enabled: breakpoints.$fullhd-enabled,
 );
 
-@forward "bulma/sass/utilities/derived-variables" with ($custom-colors: $custom-colors,
+@forward "bulma/sass/utilities/derived-variables" with (
+  $custom-colors: $custom-colors,
+  $scheme-main: colors.$scheme-main,
+  $scheme-main-bis: colors.$scheme-main-bis,
+  $scheme-main-ter: colors.$scheme-main-ter,
+  $scheme-invert: colors.$scheme-invert,
   $primary: colors.$primary,
   $link: colors.$link,
-
+  $info: colors.$info,
+  $success: colors.$success,
+  $warning: colors.$warning,
+  $danger: colors.$danger,
+  $light: colors.$scheme-main,
+  $dark: colors.$scheme-invert,
+  $text: colors.$text,
+  $text-weak: colors.$text-weak,
+  $background: colors.$scheme-main-ter,
+  $border: colors.$border,
+  $border-weak: colors.$border-weak,
   $text-strong: typography.$text-strong,
-  $family-primary: typography.$family-primary);
+  $family-primary: typography.$family-primary,
+  $family-secondary: typography.$family-secondary,
+  $family-code: typography.$family-code,
+  $size-normal: size.$size-normal,
+  $size-small: size.$size-small,
+  $size-medium: size.$size-medium,
+  $size-large: size.$size-large,
+);
   
+@forward "bulma/sass/utilities/controls" with (
+  $control-radius: shapes.$control-radius,
+  $control-radius-small: shapes.$control-radius-small,
+  $control-border-width: shapes.$control-border-width,
+  $control-height: spacing.$control-height,
+  $control-padding-vertical: spacing.$control-padding-vertical,
+  $control-padding-horizontal: spacing.$control-padding-horizontal,
+);
+
 // Remove anything unused
+@forward "bulma/sass/base/generic" with (
+  $body-line-height: typography.$body-line-height,
+  $code-size: content.$code-size,
+  $code-padding: content.$code-padding,
+  $pre-font-size: content.$pre-font-size,
+  $pre-padding: content.$pre-padding,
+);
+@forward "bulma/sass/base/skeleton" with (
+  $skeleton-radius: shapes.$skeleton-radius,
+  $skeleton-background: effects.$skeleton-background,
+  $skeleton-block-min-height: effects.$skeleton-block-min-height,
+  $skeleton-lines-gap: effects.$skeleton-lines-gap,
+  $skeleton-line-height: effects.$skeleton-line-height,
+);
 @forward "bulma/sass/base";
-@forward "bulma/sass/components/breadcrumb";
-@forward "bulma/sass/components/card";
-@forward "bulma/sass/components/dropdown";
-@forward "bulma/sass/components/menu";
+@forward "bulma/sass/components/breadcrumb" with (
+  $breadcrumb-item-padding-horizontal: components.$breadcrumb-item-padding-horizontal,
+  $breadcrumb-item-separator-color: components.$breadcrumb-item-separator-color,
+);
+@forward "bulma/sass/components/card" with (
+  $card-radius: shapes.$card-radius,
+  $card-shadow: effects.$card-shadow,
+  $card-background-color: transparent,
+  $card-header-shadow: effects.$card-header-shadow,
+  $card-header-padding: spacing.$card-header-padding,
+  $card-content-padding: spacing.$card-content-padding,
+  $card-footer-padding: spacing.$card-footer-padding,
+);
+@forward "bulma/sass/components/dropdown" with (
+  $dropdown-content-z: layers.$dropdown-content-z,
+  $dropdown-content-shadow: effects.$dropdown-content-shadow,
+);
+@forward "bulma/sass/components/menu" with (
+  $menu-item-radius: shapes.$menu-item-radius,
+  $menu-list-line-height: components.$menu-list-line-height,
+  $menu-list-link-padding: components.$menu-list-link-padding,
+  $menu-label-color: components.$menu-label-color,
+);
 @forward "bulma/sass/components/message";
-@forward "bulma/sass/components/modal";
+@forward "bulma/sass/components/modal" with (
+  $modal-z: layers.$modal-z,
+);
 @forward "bulma/sass/components/navbar" with (
   $navbar-breakpoint: breakpoints.$navbar,
 );
-@forward "bulma/sass/components/pagination";
-@forward "bulma/sass/components/panel";
-@forward "bulma/sass/components/tabs";
+@forward "bulma/sass/components/pagination" with (
+  $pagination-item-margin: components.$pagination-item-margin,
+  $pagination-item-padding-left: components.$pagination-item-padding-left,
+  $pagination-item-padding-right: components.$pagination-item-padding-right,
+);
+@forward "bulma/sass/components/panel" with (
+  $panel-radius: shapes.$panel-radius,
+  $panel-heading-radius: shapes.$panel-heading-radius,
+  $panel-shadow: effects.$panel-shadow,
+  $panel-heading-padding: components.$panel-heading-padding,
+  $panel-heading-size: components.$panel-heading-size,
+);
+@forward "bulma/sass/components/tabs" with (
+  $tabs-link-padding: components.$tabs-link-padding,
+  $tabs-link-active-color: components.$tabs-link-active-color,
+  $tabs-link-active-border-bottom-color: components.$tabs-link-active-border-bottom-color,
+  $tabs-boxed-link-radius: shapes.$tabs-boxed-link-radius,
+  $tabs-toggle-link-radius: shapes.$tabs-toggle-link-radius,
+);
 
+@forward "bulma/sass/elements/button" with (
+  $button-border-style: shapes.$button-border-style,
+  $button-padding-vertical: spacing.$button-padding-vertical,
+  $button-padding-horizontal: spacing.$button-padding-horizontal,
+  $button-disabled-opacity: states.$button-disabled-opacity,
+);
+@forward "bulma/sass/elements/box" with (
+  $box-radius: shapes.$box-radius,
+  $box-padding: spacing.$box-padding,
+  $box-shadow: effects.$box-shadow,
+);
+@forward "bulma/sass/elements/tag" with (
+  $tag-radius: shapes.$tag-radius,
+);
+@forward "bulma/sass/elements/title" with (
+  $title-family: var(--bulma-family-secondary),
+  $title-weight: typography.$heading-weight,
+  $title-size: typography.$title-size,
+  $title-line-height: typography.$heading-line-height,
+  $subtitle-family: typography.$subtitle-family,
+  $subtitle-size: typography.$subtitle-size,
+  $subtitle-weight: typography.$subtitle-weight,
+  $subtitle-line-height: typography.$subtitle-line-height,
+);
+@forward "bulma/sass/elements/content" with (
+  $content-heading-weight: typography.$heading-weight,
+  $content-heading-line-height: typography.$heading-line-height,
+  $content-block-margin-bottom: content.$content-block-margin-bottom,
+  $content-blockquote-background-color: content.$content-blockquote-background-color,
+  $content-blockquote-border-left: content.$content-blockquote-border-left,
+  $content-blockquote-padding: content.$content-blockquote-padding,
+  $content-pre-padding: content.$content-pre-padding,
+  $content-table-cell-border: content.$content-table-cell-border,
+  $content-table-cell-padding: content.$content-table-cell-padding,
+);
+@forward "bulma/sass/elements/image" with (
+  $dimensions: size.$image-dimensions,
+);
+@forward "bulma/sass/elements/icon" with (
+  $icon-dimensions: size.$icon-dimensions,
+  $icon-dimensions-small: size.$icon-dimensions-small,
+  $icon-dimensions-medium: size.$icon-dimensions-medium,
+  $icon-dimensions-large: size.$icon-dimensions-large,
+  $icon-text-spacing: size.$icon-text-spacing,
+);
+@forward "bulma/sass/elements/notification" with (
+  $notification-radius: shapes.$notification-radius,
+  $notification-padding: components.$notification-padding,
+);
+@forward "bulma/sass/elements/progress" with (
+  $progress-indeterminate-duration: effects.$progress-indeterminate-duration,
+);
 @forward "bulma/sass/elements";
-@forward "bulma/sass/form" with (
+@forward "bulma/sass/form/shared" with (
+  $input-shadow: effects.$input-shadow,
+  $input-radius: shapes.$input-radius,
+  $input-placeholder-color: forms.$input-placeholder-color,
+  $input-disabled-color: forms.$input-disabled-color,
+  $input-disabled-background-color: forms.$input-disabled-background-color,
+  $input-disabled-border-color: forms.$input-disabled-border-color,
+  $input-disabled-placeholder-color: forms.$input-disabled-placeholder-color,
+  $input-focus-h: forms.$input-focus-h,
+  $input-focus-s: forms.$input-focus-s,
+  $input-focus-l: forms.$input-focus-l,
+  $input-focus-shadow-size: forms.$input-focus-shadow-size,
+  $input-focus-shadow-alpha: forms.$input-focus-shadow-alpha,
+  $input-icon-color: forms.$input-icon-color,
+  $input-icon-hover-color: forms.$input-icon-hover-color,
+  $input-icon-focus-color: forms.$input-icon-focus-color,
+  $input-arrow: forms.$input-arrow,
+);
+@forward "bulma/sass/form/tools" with (
   $label-color: typography.$label-color,
+  $label-spacing: forms.$label-spacing,
+  $label-weight: forms.$label-weight,
+  $help-size: forms.$help-size,
+  $field-block-spacing: forms.$field-block-spacing,
+);
+@forward "bulma/sass/form";
+@forward "bulma/sass/grid/columns" with (
+  $column-gap: spacing.$column-gap,
 );
 @forward "bulma/sass/grid";
+@forward "bulma/sass/helpers/spacing" with (
+  $spacing-values: spacing.$spacing-values,
+);
 @forward "bulma/sass/helpers";
 @forward "bulma/sass/layout/container";
 @forward "bulma/sass/layout/footer" with(
   $footer-padding: footer.$padding,
+  $footer-background-color: footer.$background-color,
 );
 @forward "bulma/sass/layout/hero";
 @forward "bulma/sass/layout/level";
 @forward "bulma/sass/layout/media";
 @forward "bulma/sass/layout/section" with (
-  $section-padding-medium: size.$section-padding-medium,
-  $section-padding-large: size.$section-padding-large
+  $section-padding: spacing.$section-padding,
+  $section-padding-medium: spacing.$section-padding-medium,
+  $section-padding-large: spacing.$section-padding-large
   );
 
-// Light + Dark Theme
-//@forward "bulma/sass/themes";
-
-// Light Theme Only
+// Light theme only
+@use "bulma/sass/utilities/derived-variables" as dv;
+@use "bulma/sass/utilities/css-variables" as cv;
 @use "bulma/sass/themes/light";
 @use "bulma/sass/themes/setup";
+@use "extensions";
 
 :root {
+  color-scheme: light;
   @include light.light-theme;
   @include setup.setup-theme;
+
+  // These native theme tokens have no configurable Sass counterpart in 1.0.4.
+  --bulma-hover-background-l-delta: #{states.$hover-background-l-delta};
+  --bulma-active-background-l-delta: #{states.$active-background-l-delta};
+  --bulma-hover-border-l-delta: #{states.$hover-border-l-delta};
+  --bulma-active-border-l-delta: #{states.$active-border-l-delta};
+  --bulma-hover-color-l-delta: #{states.$hover-color-l-delta};
+  --bulma-active-color-l-delta: #{states.$active-color-l-delta};
+  --bulma-focus-h: #{states.$focus-h};
+  --bulma-focus-s: #{states.$focus-s};
+  --bulma-focus-l: #{states.$focus-l};
+  --bulma-focus-offset: #{states.$focus-offset};
+  --bulma-focus-style: #{states.$focus-style};
+  --bulma-focus-width: #{states.$focus-width};
+  --bulma-focus-shadow-size: #{states.$focus-shadow-size};
+  --bulma-focus-shadow-alpha: #{states.$focus-shadow-alpha};
+  --bulma-loading-color: #{effects.$loading-color};
+
+  // Keep exact palette channels and calculate on-scheme colors against the page.
+  @each $name, $palette in dv.$colors {
+    @if not list.index(("white", "black", "light", "dark"), $name) {
+      $value: list.nth($palette, 1);
+      --bulma-#{$name}-h: #{color.channel($value, "hue", $space: hsl)};
+      --bulma-#{$name}-s: #{color.channel($value, "saturation", $space: hsl)};
+      --bulma-#{$name}-l: #{color.channel($value, "lightness", $space: hsl)};
+      @include cv.generate-on-scheme-colors($name, $value, colors.$scheme-main);
+    }
+  }
+
+  // Bulma 1.0.4 skips these variables for custom palettes with light/dark values.
+  @each $name, $value in $custom-colors {
+    @each $variant in soft, soft-invert, bold, bold-invert {
+      --bulma-#{$name}-#{$variant}: #{cv.buildHslaString($name, cv.getVar("#{$variant}-l"))};
+    }
+  }
+
+  // Components read either the full color or its lightness channel.
+  @each $name, $value in (
+    "scheme-main": colors.$scheme-main,
+    "scheme-main-bis": colors.$scheme-main-bis,
+    "scheme-main-ter": colors.$scheme-main-ter,
+    "scheme-invert": colors.$scheme-invert,
+    "border": colors.$border,
+    "border-weak": colors.$border-weak,
+    "text-strong": colors.$text-strong,
+    "text-weak": colors.$text-weak,
+  ) {
+    --bulma-#{$name}: #{$value};
+    --bulma-#{$name}-l: #{color.channel($value, "lightness", $space: hsl)};
+  }
+  --bulma-background: var(--bulma-scheme-main-ter);
+  --bulma-background-l: var(--bulma-scheme-main-ter-l);
+
   --bulma-tablet: #{breakpoints.$tablet};
   --bulma-desktop: #{breakpoints.$desktop};
+  --eisbulma-navbar-breakpoint: #{breakpoints.$navbar};
+  --eisbulma-container-width: #{spacing.$container-max-width};
+  --eisbulma-page-gutter: #{spacing.$page-gutter};
+}
+
+// A local button radius keeps native size and is-rounded modifiers available.
+.button {
+  --bulma-button-radius: #{shapes.$button-radius};
+  border-radius: var(--bulma-button-radius);
+}
+
+// Tag spacing has no native Sass settings in the installed Bulma version.
+.tag {
+  --bulma-tag-height: #{spacing.$tag-height};
+  --bulma-tag-padding-horizontal: #{spacing.$tag-padding-horizontal};
+  height: var(--bulma-tag-height);
+  padding-inline: var(--bulma-tag-padding-horizontal);
 }
 
 .navbar {
@@ -90,12 +351,14 @@ $custom-colors: (
   --bulma-navbar-height: #{navbar.$height};
   --bulma-navbar-padding-vertical: #{navbar.$padding-vertical};
   --bulma-navbar-padding-horizontal: #{navbar.$padding-horizontal};
-  --bulma-navbar-z: #{navbar.$z};
-  --bulma-navbar-fixed-z: #{navbar.$fixed-z};
+  --bulma-navbar-z: #{layers.$navbar-z};
+  --bulma-navbar-fixed-z: #{layers.$navbar-fixed-z};
   --bulma-navbar-item-img-max-height: #{navbar.$item-img-max-height};
   --bulma-navbar-burger-color: #{navbar.$burger-color};
   --bulma-navbar-tab-hover-background-color: #{navbar.$tab-hover-background-color};
   --bulma-navbar-tab-hover-border-bottom-color: #{navbar.$tab-hover-border-bottom-color};
+  --bulma-navbar-tab-hover-border-bottom-style: #{navbar.$tab-hover-border-bottom-style};
+  --bulma-navbar-tab-hover-border-bottom-width: #{navbar.$tab-hover-border-bottom-width};
   --bulma-navbar-tab-active-color: #{navbar.$tab-active-color};
   --bulma-navbar-tab-active-background-color: #{navbar.$tab-active-background-color};
   --bulma-navbar-tab-active-border-bottom-color: #{navbar.$tab-active-border-bottom-color};
@@ -109,19 +372,31 @@ $custom-colors: (
   --bulma-navbar-dropdown-offset: #{navbar.$dropdown-offset};
   --bulma-navbar-dropdown-arrow: #{navbar.$dropdown-arrow};
   --bulma-navbar-dropdown-radius: #{navbar.$dropdown-radius};
-  --bulma-navbar-dropdown-z: #{navbar.$dropdown-z};
+  --bulma-navbar-dropdown-z: #{layers.$navbar-dropdown-z};
   --bulma-navbar-dropdown-boxed-radius: #{navbar.$dropdown-boxed-radius};
   --bulma-navbar-dropdown-boxed-shadow: #{navbar.$dropdown-boxed-shadow};
   --bulma-navbar-divider-background-l: #{navbar.$divider-background-l};
   --bulma-navbar-divider-height: #{navbar.$divider-height};
   --bulma-navbar-bottom-box-shadow-size: #{navbar.$bottom-box-shadow-size};
 
-  .navbar-item.is-tab:hover {
-    border-bottom: #{navbar.$tab-hover-border-bottom-width} #{navbar.$tab-hover-border-bottom-style} #{navbar.$tab-hover-border-bottom-color};
-  }
 
-  .navbar-item.is-tab.is-active:hover {
-    border-bottom: #{navbar.$tab-active-border-bottom-width} #{navbar.$tab-active-border-bottom-style} #{navbar.$tab-active-border-bottom-color};
-  }
 
+}
+
+// Bulma exposes the hover color but only the active tab's border dimensions.
+.navbar-item.is-tab:not(.is-active) {
+  &:hover,
+  &:focus-visible {
+    border-bottom-style: var(--bulma-navbar-tab-hover-border-bottom-style);
+    border-bottom-width: var(--bulma-navbar-tab-hover-border-bottom-width);
+    padding-bottom: calc(0.5rem - var(--bulma-navbar-tab-hover-border-bottom-width));
+  }
+}
+
+// After theme setup so its default duration cannot override this preference.
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bulma-duration: 0ms;
+    --bulma-speed: 0ms;
+  }
 }

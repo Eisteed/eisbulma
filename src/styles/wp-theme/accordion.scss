@@ -29,3 +29,7 @@
   padding-top: 0;
   padding-bottom: 0;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-header, .accordion-content { transition: none; }
+}

@@ -8,7 +8,4 @@
 
 defined('ABSPATH') || exit;
 
-// Enable registration on my account login page
-add_action('init', function () {
-    update_option('woocommerce_enable_myaccount_registration', 'yes');
-});
+// Registration is configured by the site owner in WooCommerce settings.

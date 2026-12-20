@@ -23,7 +23,7 @@
 		?>
 			<div class="entry-meta">
 				<?php
-				eisbulma_posted_on();
+				//eisbulma_posted_on();
 				//eisbulma_posted_by();
 				?>
 			</div><!-- .entry-meta -->

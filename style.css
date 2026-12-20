@@ -3,21 +3,21 @@ Theme Name: eisbulma
 Theme URI: https://www.eisteed.com/eisbulma-wordpress-theme/
 Author: Aristide Chypre
 Author URI: https://www.eisteed.com/
-Description: Eisbulma theme for blog & woocommerce. It uses the Bulma CSS framework + Vite as a build tool for easy development and optimized production."
-Version: 1.0.0
+Description: Eisbulma theme for blog & woocommerce. It uses the Bulma CSS framework + Vite as a build tool for easy development and optimized production.
+Version: 2.0.0
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: eisbulma
 Domain Path: /languages
-Requires at least: 6.0
+Requires at least: 6.2
 Tested up to: 6.6
 Requires PHP: 8.2
-Tags: blog, custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready
+Tags: blog, custom-background, custom-logo, custom-menu, featured-images, threaded-comments, translation-ready, woocommerce
 
 This theme, like WordPress, is licensed under the GPL.
 Use it to make something cool, have fun, and share what you've learned with others.
 
-eisbulma is a heavily modified version of Obulma by Nilambar Sharma https://nilambar.net/2019/12/obulma-free-wordpress-theme.html
+Eisbulma is a heavily modified version of Obulma by Nilambar Sharma https://nilambar.net/2019/12/obulma-free-wordpress-theme.html
 Obulma is distributed under the terms of the GNU GPL v2 or later.
 
 Obulma is based on Underscores https://underscores.me/, (C) 2012-2017 Automattic, Inc.

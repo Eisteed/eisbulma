@@ -1,0 +1,133 @@
+﻿<!doctype html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperçu EisBulma</title>
+  <style>/* BULMA_SETUP */</style>
+  <style>
+    .container:not(.is-fluid) { width: calc(100% - 2 * var(--eisbulma-preview-page-gutter)); max-width: var(--eisbulma-preview-container-width); }
+    .preview-header { border-bottom: 1px solid var(--bulma-border-weak); }
+    .preview-section { border-bottom: 1px solid var(--bulma-border-weak); }
+    .swatch { display: flex; justify-content: space-between; align-items: end; min-height: 7rem; padding: 1rem; border: 1px solid var(--bulma-border-weak); }
+    .swatch code { color: inherit; background: transparent; padding: 0; }
+    .swatch strong { color: inherit; }
+    .surface { padding: 1.25rem; border: 1px solid var(--bulma-border-weak); }
+    .preview-invert { color: var(--bulma-text-invert); }
+    .preview-invert a { color: inherit; }
+    .type-sample { overflow-wrap: anywhere; }
+    .grid-sample .column > p { padding: 1rem; background: var(--bulma-scheme-main-ter); }
+  </style>
+</head>
+<body>
+  <header class="preview-header">
+    <nav class="navbar is-spaced" aria-label="Navigation principale">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item has-text-weight-bold" href="#intro">EisBulma</a>
+          <button type="button" class="navbar-burger" aria-label="Ouvrir le menu" aria-expanded="false" data-menu-toggle><span></span><span></span><span></span><span></span></button>
+        </div>
+        <div class="navbar-menu" id="demo-menu">
+          <div class="navbar-start">
+            <a class="navbar-item is-tab is-active" href="#palette">Palette</a>
+            <a class="navbar-item is-tab" href="#components">Composants</a>
+            <div class="navbar-item has-dropdown is-hoverable">
+              <a class="navbar-link" href="#type">Explorer</a>
+              <div class="navbar-dropdown is-boxed"><a class="navbar-item" href="#type">Typographie</a><hr class="navbar-divider"><a class="navbar-item" href="#layout">Espacements</a></div>
+            </div>
+          </div>
+          <div class="navbar-end"><div class="navbar-item"><button class="button is-primary" type="button">Une action</button></div></div>
+        </div>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="section preview-section" id="intro">
+      <div class="container">
+        <p class="has-text-primary has-text-weight-semibold mb-3">LE TERRAIN DE JEU DE VOTRE THÈME</p>
+        <h1 class="title">Une identité à composer.</h1>
+        <p class="subtitle">Des composants Bulma, un langage visuel commun.</p>
+        <p class="mb-5">Ajustez une valeur, observez les liens entre les composants et trouvez votre équilibre. <a href="#components">Explorer les composants</a>.</p>
+        <div class="buttons"><button class="button is-primary" type="button">Commencer</button><button class="button is-secondary" type="button">Découvrir</button><button class="button is-tertiary" type="button">En savoir plus</button></div>
+      </div>
+    </section>
+    <section class="section preview-section" id="palette">
+      <div class="container">
+        <h2 class="title is-3">La palette</h2>
+        <div class="columns is-mobile is-multiline" id="color-swatches"><!-- COLOR_SWATCHES --></div>
+        <h3 class="title is-4">Surfaces, textes et bordures</h3>
+        <div class="columns is-multiline">
+          <div class="column"><div class="surface has-background-main">scheme-main<p class="has-text-strong">Texte fort</p><p>Texte courant</p><p class="has-text-weak">Texte secondaire</p><a href="#type">Un lien</a></div></div>
+          <div class="column"><div class="surface has-background-main-bis">scheme-main-bis<p class="has-text-strong">Texte fort</p><p>Texte courant</p><p class="has-text-weak">Texte secondaire</p></div></div>
+          <div class="column"><div class="surface has-background-main-ter">scheme-main-ter<p class="has-text-strong">Texte fort</p><p>Texte courant</p><p class="has-text-weak">Texte secondaire</p></div></div>
+          <div class="column"><div class="surface has-background-invert preview-invert">scheme-invert<p>Une surface inversée</p><a href="#components">Un lien inversé</a></div></div>
+        </div>
+        <div class="columns is-multiline"><!-- NEUTRAL_SWATCHES --></div>
+      </div>
+    </section>
+    <section class="section preview-section" id="components">
+      <div class="container">
+        <h2 class="title is-3">Boutons et tags</h2>
+        <!-- COLOR_BUTTONS -->
+        <div class="buttons"><button type="button" class="button is-primary is-small">Petit</button><button type="button" class="button is-primary">Normal</button><button type="button" class="button is-primary is-medium">Moyen</button><button type="button" class="button is-primary is-large">Grand</button><button type="button" class="button is-primary is-rounded">Arrondi</button><button type="button" class="button is-primary" disabled>Désactivé</button><button type="button" class="button is-primary is-loading" aria-label="Chargement">Chargement</button></div>
+        <div class="tags"><span class="tag is-primary">Primary</span><span class="tag is-secondary">Secondary</span><span class="tag is-tertiary">Tertiary</span><span class="tag is-info is-rounded">Arrondi</span><span class="tag is-medium">Moyen</span><span class="tag is-large">Grand</span></div>
+        <h2 class="title is-3 mt-6">Box, card et formulaires</h2>
+        <div class="columns">
+          <div class="column">
+            <div class="box"><h3 class="title is-4">Une box</h3><p>Observez le rayon, l’ombre et l’espace intérieur.</p><div class="buttons mt-4"><button type="button" class="button is-secondary">Action secondaire</button></div></div>
+            <article class="card"><header class="card-header"><p class="card-header-title">Une carte</p></header><div class="card-content"><div class="content"><h3>Un contenu à mettre en valeur</h3><p>En-tête, contenu et pied de carte ont leurs propres espacements.</p></div></div><footer class="card-footer"><a class="card-footer-item" href="#type">Découvrir</a><a class="card-footer-item" href="#layout">Comparer</a></footer></article>
+          </div>
+          <div class="column">
+            <div class="field"><label class="label" for="demo-name">Votre nom</label><div class="control"><input class="input" id="demo-name" placeholder="Camille"></div><p class="help">Un champ standard avec un texte d’aide.</p></div>
+            <div class="field"><label class="label" for="demo-disabled">Champ désactivé</label><div class="control"><input class="input" id="demo-disabled" placeholder="Indisponible" disabled></div></div>
+            <div class="field"><label class="label" for="demo-valid">Champ validé</label><div class="control has-icons-left"><input class="input is-success" id="demo-valid" value="Camille" aria-describedby="valid-help"><span class="icon is-small is-left" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 256 256" fill="currentColor" focusable="false"><path d="M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-64-64a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z"/></svg></span></div><p class="help is-success" id="valid-help">Valeur acceptée.</p></div>
+            <div class="field"><label class="label" for="demo-email">Adresse e-mail</label><div class="control"><input class="input is-danger" id="demo-email" type="email" value="adresse-invalide" aria-describedby="email-help" aria-invalid="true"></div><p class="help is-danger" id="email-help">Vérifiez votre adresse e-mail.</p></div>
+            <div class="field"><label class="label" for="demo-select">Une sélection</label><div class="control"><div class="select is-fullwidth"><select id="demo-select"><option>Première option</option><option>Deuxième option</option></select></div></div></div>
+            <div class="field"><label class="label" for="demo-message">Votre message</label><div class="control"><textarea class="textarea" id="demo-message" placeholder="Quelques mots…" rows="3"></textarea></div></div>
+            <div class="field"><label class="checkbox"><input type="checkbox"> Recevoir les nouvelles du projet</label></div>
+            <button type="button" class="button is-primary is-fullwidth">Valider</button>
+          </div>
+        </div>
+        <h2 class="title is-3 mt-6">Messages et états</h2>
+        <div class="columns is-multiline"><!-- STATUS_MESSAGES --></div>
+        <nav class="breadcrumb" aria-label="Fil d’Ariane"><ul><li><a href="#intro">Accueil</a></li><li class="is-active"><a href="#components" aria-current="page">Composants</a></li></ul></nav>
+        <div class="tabs"><ul><li class="is-active"><a href="#components" aria-current="page">Onglet actif</a></li><li><a href="#type">Typographie</a></li></ul></div>
+        <nav class="pagination" aria-label="Pagination"><a class="pagination-previous" href="#intro">Précédent</a><ul class="pagination-list"><li><a class="pagination-link is-current" href="#components" aria-current="page" aria-label="Page 1">1</a></li><li><a class="pagination-link" href="#type" aria-label="Page 2">2</a></li></ul></nav>
+        <div class="columns mt-5">
+          <div class="column"><aside class="menu"><p class="menu-label">Menu</p><ul class="menu-list"><li><a class="is-active" href="#components" aria-current="page">Sélection native</a></li><li><a href="#type">Autre entrée</a></li></ul></aside></div>
+          <div class="column"><nav class="panel" aria-label="Panel de démonstration"><p class="panel-heading">Un panel</p><a class="panel-block is-active" href="#components">Élément actif</a><a class="panel-block" href="#type">Autre élément</a></nav></div>
+        </div>
+        <div class="columns"><div class="column"><p class="mb-3">Skeleton natif</p><div class="skeleton-lines" aria-hidden="true"><div></div><div></div><div></div></div></div><div class="column"><label for="demo-progress">Chargement indéterminé</label><progress class="progress is-primary" id="demo-progress" max="100">Chargement</progress></div></div>
+      </div>
+    </section>
+    <section class="section preview-section" id="type">
+      <div class="container">
+        <h2 class="title is-3">Échelle typographique</h2>
+        <!-- TYPE_SCALE -->
+        <div class="content mt-5">
+          <h1>Titre HTML de niveau 1</h1><h2>Un titre dans le contenu</h2><h2 class="title is-2">.title.is-2 dans le contenu</h2><p class="subtitle">Un sous-titre dans le contenu</p><h3>Titre de niveau 3</h3><h4>Titre de niveau 4</h4><h5>Titre de niveau 5</h5><h6>Titre de niveau 6</h6>
+          <p>Un paragraphe pour lire le rythme, la hauteur de ligne et les contrastes. <strong>Un passage en gras</strong>, <em>un mot en italique</em> et <a href="#palette">un lien dans le texte</a>.</p><blockquote>Un système visuel cohérent laisse de la place au contenu.</blockquote><ul><li>Une première idée<ul><li>Une idée imbriquée</li></ul></li><li>Une seconde idée</li></ul><ol><li>Première étape</li><li>Deuxième étape</li></ol>
+          <table><thead><tr><th>Réglage</th><th>Usage</th></tr></thead><tbody><tr><td>content-table-cell-padding</td><td>Rythme des cellules</td></tr><tr><td>family-code</td><td>Police monospace</td></tr></tbody></table>
+          <p>Code en ligne : <code>get_template_part()</code>.</p><pre><code>&lt;h2 class="title is-2"&gt;Un titre&lt;/h2&gt;</code></pre>
+        </div>
+      </div>
+    </section>
+    <section class="section preview-section" id="layout">
+      <div class="container">
+        <h2 class="title is-3">Grille et rythme vertical</h2>
+        <p class="mb-5">Les colonnes s’empilent au breakpoint tablette. Le conteneur utilise la largeur et les gouttières du setup.</p>
+        <div class="columns grid-sample"><div class="column"><p>Colonne 1</p></div><div class="column"><p>Colonne 2</p></div><div class="column"><p>Colonne 3</p></div></div>
+        <h3 class="title is-4">Smart Grid</h3><div class="grid"><div class="cell box mb-0">Cellule 1</div><div class="cell box mb-0">Cellule 2</div><div class="cell box mb-0">Cellule 3</div></div>
+        <h3 class="title is-4">Fixed Grid · nombre configuré</h3><div class="fixed-grid"><div class="grid"><div class="cell box mb-0">Cellule 1</div><div class="cell box mb-0">Cellule 2</div><div class="cell box mb-0">Cellule 3</div></div></div>
+        <h3 class="title is-4">Fixed Grid · modificateurs natifs</h3><div class="fixed-grid has-1-cols-mobile has-3-cols-tablet"><div class="grid"><div class="cell box mb-0">Cellule 1</div><div class="cell box mb-0">Cellule 2</div><div class="cell box mb-0">Cellule 3</div></div></div>
+        <h3 class="title is-4">Image et icônes</h3><figure class="image is-64x64 mb-4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Image de démonstration"><rect width="64" height="64" fill="var(--bulma-secondary)"/><circle cx="32" cy="32" r="16" fill="var(--bulma-primary)"/></svg></figure><figure class="image is-16by9 has-background-main-ter mb-4"><span class="has-ratio p-4">Ratio natif 16:9</span></figure>
+        <p class="icon-text mb-5"><span class="icon is-small" aria-hidden="true">●</span><span class="icon" aria-hidden="true">●</span><span class="icon is-medium" aria-hidden="true">●</span><span class="icon is-large" aria-hidden="true">●</span><span>Dimensions des conteneurs d’icônes</span></p>
+        <div class="block">Un bloc de contenu.</div><div class="block">Un second bloc pour comparer <code>$block-spacing</code>.</div>
+      </div>
+    </section>
+    <section class="section is-medium has-background-main-bis"><div class="container"><h2 class="title is-4">Section moyenne</h2><p><code>$section-padding-medium</code>, visible sur bureau.</p></div></section>
+    <section class="section is-large has-background-main-ter"><div class="container"><h2 class="title is-4">Section large</h2><p><code>$section-padding-large</code>, visible sur bureau.</p></div></section>
+  </main>
+  <footer class="footer"><div class="container"><p class="has-text-weight-semibold">EisBulma</p><p>Le point de départ de votre prochain site.</p></div></footer>
+</body>
+</html>

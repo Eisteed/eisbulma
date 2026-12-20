@@ -33,12 +33,12 @@ global $product;
 
                 <div class="container">
                     <?php if ($product && $product->is_on_sale()) : ?>
-                        <span class="tag is-medium is-primary sale-badge mb-2">
+                        <span class="tag is-medium is-tertiary sale-badge mb-2">
                             <?php echo esc_html__('Sale', 'woocommerce'); ?>
                         </span>
                     <?php endif; ?>
 
-                    <span class="tag is-primary is-light is-medium">
+                    <span class="tag is-secondary is-medium">
                         <?php woocommerce_template_single_price(); ?>
                     </span>
                 </div>
@@ -54,10 +54,12 @@ global $product;
                 ?>
 
 
-                <?php woocommerce_template_single_add_to_cart(); ?>
+                <div class="product-purchase">
+                    <?php woocommerce_template_single_add_to_cart(); ?>
+                </div>
             </div>
 
-            <div class="is-size-7 has-text-grey mt-3">
+            <div class="is-size-7 mt-3">
                 <?php woocommerce_template_single_meta(); ?>
             </div>
         </div>

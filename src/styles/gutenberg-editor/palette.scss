@@ -1,0 +1,10 @@
+@use "sass:meta";
+@use "../bulma-setup/colors";
+
+// The color picker lives outside the canvas where Bulma is loaded.
+body.wp-admin {
+  @each $name, $value in meta.module-variables("colors") {
+    --bulma-#{$name}: #{$value};
+  }
+  --bulma-text-invert: white;
+}

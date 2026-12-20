@@ -52,7 +52,7 @@ get_header();
                             <header class="entry-header mb-4">
                                 <?php
                                 the_title(
-                                    '<h2 class="title is-2"><a href="' . esc_url(get_permalink()) . '" rel="bookmark" class="has-text-dark">',
+                                    '<h2 class="title is-2"><a href="' . esc_url(get_permalink()) . '" rel="bookmark" class="has-text-strong">',
                                     '</a></h2>'
                                 );
                                 ?>

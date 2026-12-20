@@ -90,7 +90,6 @@ function eisbulma_pagination() {
  * @since 1.0.0
  */
 function eisbulma_primary_navigation_fallback() {
-	echo '<div class="navbar-menu">';
 	echo '<a class="navbar-item" href="' . esc_url( home_url( '/' ) ) . '">' . esc_html__( 'Home', 'eisbulma' ) . '</a>';
 
 	$qargs = array(
@@ -110,8 +109,6 @@ function eisbulma_primary_navigation_fallback() {
 
 		wp_reset_postdata();
 	}
-
-	echo '</div>';
 }
 
 

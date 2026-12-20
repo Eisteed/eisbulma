@@ -10,6 +10,12 @@
 
 defined('ABSPATH') || exit;
 
+// The theme renders the purchase form inside its own hero, before the native summary.
+// This optional PayPal Payments filter keeps express checkout next to that form.
+add_filter('woocommerce_paypal_payments_single_product_renderer_hook', function () {
+    return 'woocommerce_after_add_to_cart_form';
+});
+
 /**
  * Remove stock number from availability text
  */
@@ -19,23 +25,3 @@ add_filter('woocommerce_get_availability_text', function ($text, $product) {
     }
     return $text;
 }, 10, 2);
-
-/**
- * Remove all product tags on single product pages
- */
-add_action('woocommerce_before_single_product', function () {
-    if (!is_product()) {
-        return;
-    }
-
-    global $product;
-
-    if ($product instanceof WC_Product) {
-        $product_id = $product->get_id();
-        wp_remove_object_terms(
-            $product_id,
-            get_terms('product_tag', ['fields' => 'ids']),
-            'product_tag'
-        );
-    }
-});

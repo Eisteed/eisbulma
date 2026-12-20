@@ -1,4 +1,31 @@
+@use "bulma/sass/utilities/mixins";
+
   .woocommerce.single-product {
+
+      .product-recommendations {
+          :is(.related, .upsells) > h2 {
+              font-size: var(--bulma-size-4);
+              margin-bottom: 1rem;
+          }
+
+          > section + section { margin-top: 1.5rem; }
+
+          .products.grid {
+              --bulma-grid-gap: 1rem;
+              row-gap: 1.5rem;
+          }
+
+          .card { --bulma-card-content-padding: 0.75rem; }
+
+          .card-image {
+              aspect-ratio: auto;
+              height: 10rem;
+          }
+
+          @include mixins.mobile {
+              .card-image { height: 7rem; }
+          }
+      }
 
       .woocommerce-product-gallery {
           display: flex;
@@ -62,6 +89,14 @@
         font-size:var(--bulma-size-6);
       }
 
+      .product-purchase {
+          width: 100%;
+          max-width: 28rem;
+
+          .cart { margin-bottom: 1rem; }
+          .single_add_to_cart_button { width: 100%; }
+      }
+
       .ppcp-messages{
         display:none;
       }
@@ -84,13 +119,13 @@
           }
 
           .in-stock {
-              background-color: var(--bulma-success-70);
-              color: var(--bulma-success-20);
+              background-color: var(--bulma-success-soft);
+              color: var(--bulma-success-soft-invert);
           }
 
           .out-of-stock {
-              background-color: var(--bulma-danger-70);
-              color: var(--bulma-danger-20);
+              background-color: var(--bulma-danger-soft);
+              color: var(--bulma-danger-soft-invert);
           }
 
           .quantity {
@@ -100,7 +135,7 @@
           }
 
           .cart {
-              width: fit-content;
+              width: 100%;
           }
       }
 

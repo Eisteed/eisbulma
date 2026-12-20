@@ -1,22 +1,22 @@
 /**
  * Handles modal & notification functionality.
- * Added auto padding for page content (dynamic header height)
+ * Keeps anchor scrolling clear of the sticky header.
  */
 document.addEventListener('DOMContentLoaded', () => {
-	// ---- Sticky nav margin / scroll padding ----
+	// ---- Sticky navigation scroll padding ----
 	const nav = document.querySelector('#navigation-top-menu');
 	const html = document.documentElement;
 
 	if (nav) {
-		const setMargin = () => {
-			const h = nav.offsetHeight;
-			html.style.scrollPaddingTop = `${h}px`;
-			html.style.setProperty('--nav-h', `${h}px`);
+		const setScrollPadding = () => {
+			const adminBar = document.getElementById('wpadminbar');
+			const adminHeight = adminBar && window.innerWidth > 600 ? adminBar.offsetHeight : 0;
+			html.style.scrollPaddingTop = `${nav.offsetHeight + adminHeight}px`;
 		};
 
-		setMargin();
-		new ResizeObserver(setMargin).observe(nav);
-		window.addEventListener('resize', setMargin);
+		setScrollPadding();
+		new ResizeObserver(setScrollPadding).observe(nav);
+		window.addEventListener('resize', setScrollPadding);
 	}
 	// ---- Modals ----
 	function openModal(el) {

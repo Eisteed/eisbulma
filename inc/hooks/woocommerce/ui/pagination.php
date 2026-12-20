@@ -15,15 +15,13 @@ function eisbulma_bulma_pagination_args($args)
 {
     $args['prev_text'] = '←';
     $args['next_text'] = '→';
-    // Remove this line or change to 'array' - this was causing the issue
-    // $args['type'] = 'list'; 
     return $args;
 }
 
 remove_action('woocommerce_after_shop_loop', 'woocommerce_pagination', 10);
-add_action('woocommerce_after_shop_loop', 'eisbulma_bulma_pagination', 10);
+add_action('woocommerce_after_shop_loop', 'eisbulma_bulma_pagination', 10, 0);
 
-function eisbulma_bulma_pagination()
+function eisbulma_bulma_pagination(array $overrides = [])
 {
     // Get the global WP_Query object
     global $wp_query;
@@ -36,7 +34,7 @@ function eisbulma_bulma_pagination()
 
     $args = apply_filters(
         'woocommerce_pagination_args',
-        array(
+        wp_parse_args($overrides, array(
             'base'         => str_replace(999999999, '%#%', esc_url(get_pagenum_link(999999999))),
             'format'       => '',
             'current'      => max(1, get_query_var('paged')),
@@ -46,8 +44,10 @@ function eisbulma_bulma_pagination()
             'type'         => 'array',
             'end_size'     => 1,
             'mid_size'     => 1,
-        )
+        ))
     );
+    // The Bulma renderer wraps each link in its own list item.
+    $args['type'] = 'array';
 
     if ($args['total'] <= 1) {
         return;
@@ -56,7 +56,7 @@ function eisbulma_bulma_pagination()
     $links = paginate_links($args);
 
     if (! empty($links) && is_array($links)) {
-        echo '<nav class="pagination is-centered" role="navigation" aria-label="pagination">';
+        echo '<nav class="pagination is-centered pt-5" role="navigation" aria-label="pagination">';
 
 
         // Page numbers
@@ -64,6 +64,8 @@ function eisbulma_bulma_pagination()
         foreach ($links as $link) {
             if (strpos($link, 'current') !== false) {
                 echo '<li>' . str_replace('page-numbers current', 'pagination-link is-current', $link) . '</li>';
+            } elseif (strpos($link, 'dots') !== false) {
+                echo '<li>' . str_replace('page-numbers dots', 'pagination-ellipsis', $link) . '</li>';
             } else {
                 echo '<li>' . str_replace('page-numbers', 'pagination-link', $link) . '</li>';
             }

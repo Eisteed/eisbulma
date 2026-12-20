@@ -1,0 +1,16 @@
+// Native component layers. Preserve existing stacking contexts and values.
+$dropdown-content-z: 20;
+$navbar-z: 30;
+$navbar-fixed-z: 30;
+$navbar-dropdown-z: 20;
+$modal-z: 40;
+
+// Integration layers; these are EisBulma settings, not Bulma variables.
+// Local decorative layers (carousel arrows, badges, form addons) stay local.
+$site-header-z: 30;
+$filters-z: 50;
+$cart-overlay-z: 1000;
+$cart-trigger-z: 9999;
+$cart-panel-z: 99999;
+$skip-link-z: 100000;
+$admin-bar-z: 999999;

@@ -1,3 +1,17 @@
-$family-primary: Arial, sans-serif;
-$text-strong: inherit;
-$label-color: black;
+@use "colors";
+
+$family-primary: "Quicksand", Arial, sans-serif;
+$family-secondary: "Plus Jakarta Sans", Arial, sans-serif;
+$family-code: "Inconsolata", "Hack", "SF Mono", "Roboto Mono", "Source Code Pro", "Ubuntu Mono", monospace;
+$text-strong: colors.$text-strong;
+$label-color: colors.$primary;
+$body-line-height: 1.5;
+$heading-line-height: 1.125;
+$heading-weight: 600;
+
+// Native title/subtitle settings. Follow the shared scale at runtime.
+$title-size: var(--bulma-size-2);
+$subtitle-family: var(--bulma-family-primary);
+$subtitle-size: var(--bulma-size-5);
+$subtitle-weight: var(--bulma-weight-normal);
+$subtitle-line-height: var(--bulma-body-line-height);

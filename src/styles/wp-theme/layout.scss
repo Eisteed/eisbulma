@@ -1,8 +1,9 @@
-// Fix broken bulma columns on mobile
+@use "../bulma-setup/layers";
+
 body {
       margin: 0;
-      overflow-x: hidden;
-      padding-top: var(--nav-h, 0);
+      // Clip horizontal overflow without creating a scroll container for the sticky header.
+      overflow-x: clip;
 }
 
 .site {
@@ -16,11 +17,16 @@ main {
 }
 
 
-.container{
-	max-width:1250px;
+.container:not(.is-fluid):not(.is-max-tablet):not(.is-max-desktop):not(.is-max-widescreen) {
+      width: calc(100% - 2 * var(--eisbulma-page-gutter));
+      max-width: var(--eisbulma-container-width);
 }
 
+// Nested sections already have an outer gutter in the WordPress templates.
+.container .container:not(.is-fluid) {
+      width: 100%;
+}
 
 #wpadminbar{
-      z-index: 999999;
+      z-index: layers.$admin-bar-z;
 }

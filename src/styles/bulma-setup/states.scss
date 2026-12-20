@@ -1,0 +1,24 @@
+// Native light-theme deltas (themes/light.scss). These are CSS settings,
+// not configurable Sass variables in Bulma 1.0.4.
+$hover-background-l-delta: -5%;
+$active-background-l-delta: -10%;
+$hover-border-l-delta: -10%;
+$active-border-l-delta: -20%;
+$hover-color-l-delta: -5%;
+$active-color-l-delta: -10%;
+
+// Native focus tokens (themes/setup.scss), shared by buttons and inputs.
+$focus-h: var(--bulma-link-h);
+$focus-s: var(--bulma-link-s);
+$focus-l: var(--bulma-link-l);
+$focus-offset: 1px;
+$focus-style: solid;
+$focus-width: 2px;
+$focus-shadow-size: 0 0 0 0.1875em;
+$focus-shadow-alpha: 0.25;
+$button-disabled-opacity: 0.5;
+
+// Selected/current items use the native link palette and link-invert text.
+// Keep .is-active (menu/tabs), .is-current (pagination), .is-selected
+// (dropdown/table) and [disabled]/fieldset[disabled] component semantics.
+// Bulma has no single global selected or disabled-color setting.

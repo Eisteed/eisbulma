@@ -15,7 +15,9 @@ const args = [
   '--exclude', 'node_modules/**',
   '--exclude', '.vscode/**',
   '--exclude', '.git/**',
-  '--delete-excluded',
+  '--exclude', '.env',
+  '--exclude', '.env.*',
+  '--exclude', '*.log',
   '--progress',
 ];
 

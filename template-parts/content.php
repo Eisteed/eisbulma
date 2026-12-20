@@ -35,7 +35,7 @@
 	<div class="entry-content content">
 		<?php the_excerpt(); ?>
 		<div class="more-link">
-			<a href="<?php the_permalink(); ?>" class="button is-link"><?php esc_html_e( 'Read More', 'eisbulma' ); ?></a>
+			<a href="<?php the_permalink(); ?>" class="button is-primary is-outlined"><?php esc_html_e( 'Read More', 'eisbulma' ); ?></a>
 		</div><!-- .more-link -->
 	</div><!-- .entry-content -->
 

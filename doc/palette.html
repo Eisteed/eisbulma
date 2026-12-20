@@ -1,0 +1,64 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>EisBulma · Atelier Bulma</title>
+  <link rel="stylesheet" href="palette.css">
+  <script src="palette.js" defer></script>
+</head>
+<body>
+  <header class="studio-header">
+    <a class="studio-brand" href="palette.html"><span aria-hidden="true">E</span> EisBulma <small>ATELIER BULMA</small></a>
+    <p>Une base. Toutes vos variations.</p>
+    <a href="https://bulma.io/documentation/" target="_blank" rel="noreferrer">Documentation Bulma ↗</a>
+  </header>
+  <main class="studio">
+    <aside class="settings" aria-label="Configuration Bulma">
+      <div class="settings-intro">
+        <p class="eyebrow">VOTRE SYSTÈME VISUEL</p>
+        <h1>Explorer les réglages</h1>
+        <p>Palette, typographie, grilles, formulaires et états. L’aperçu utilise les vrais modules Sass du thème et Bulma 1.0.4 installé.</p>
+        <label for="preset">Point de départ</label>
+        <select id="preset"><option value="generic">EisBulma · neutre</option><option value="theme">Valeurs du thème</option></select>
+        <div class="actions">
+          <button type="button" id="random-all">↻ Tout randomiser</button>
+          <button type="button" id="reset-all">Réinitialiser</button>
+        </div>
+      </div>
+      <label class="search-label" for="filter">Chercher une variable</label>
+      <input id="filter" type="search" placeholder="radius, padding, family…" autocomplete="off">
+      <div id="settings-groups"></div>
+      <noscript>Activez JavaScript pour utiliser l’atelier.</noscript>
+      <div class="export-panel">
+        <h2>Emporter les réglages</h2>
+        <p>L’atelier ne modifie aucun fichier. Téléchargez les modules souhaités puis copiez-les dans <code>src/styles/bulma-setup/</code>.</p>
+        <label for="export-file">Module SCSS</label>
+        <select id="export-file"></select>
+        <button type="button" id="export-scss" disabled>Télécharger le module SCSS</button>
+        <div class="actions">
+          <button type="button" id="export-json" disabled>Exporter JSON</button>
+          <button type="button" id="import-json">Importer JSON</button>
+        </div>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+        <p>Les polices doivent être chargées par le site. Les styles propres au client dans <code>custom/</code> peuvent compléter ces réglages.</p>
+      </div>
+    </aside>
+    <section class="workspace" aria-label="Aperçu des composants">
+      <div class="preview-toolbar">
+        <div><p class="eyebrow">APERÇU EN DIRECT</p><p id="status" role="status" aria-live="polite">Chargement…</p></div>
+        <div class="viewport-controls" role="group" aria-label="Largeur de l’aperçu">
+          <button type="button" data-width="fluid" aria-pressed="true">Fluide</button>
+          <button type="button" data-width="1280" aria-pressed="false">Bureau</button>
+          <button type="button" data-width="820" aria-pressed="false">Tablette</button>
+          <button type="button" data-width="390" aria-pressed="false">Mobile</button>
+        </div>
+      </div>
+      <p class="preview-note">Les largeurs fixes testent les vrais breakpoints. Les paramètres structurés, les états et les couches restent réglables manuellement. Les styles WordPress, WooCommerce et custom se vérifient sur le site.</p>
+      <pre id="error" role="alert" hidden></pre>
+      <div class="preview-stage"><iframe id="preview" title="Composants EisBulma" sandbox="allow-same-origin"></iframe></div>
+    </section>
+  </main>
+</body>
+</html>

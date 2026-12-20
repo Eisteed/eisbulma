@@ -44,7 +44,7 @@ function eisbulma_debloat_styles()
     }
 
     // Only keep Boxtal styles on checkout and cart pages
-    if (!is_checkout() && !is_cart()) {
+    if (!function_exists('is_checkout') || (!is_checkout() && !is_cart())) {
         wp_dequeue_style('bw_maplibre_gl');
         wp_deregister_style('bw_maplibre_gl');
     }

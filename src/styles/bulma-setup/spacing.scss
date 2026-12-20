@@ -1,0 +1,38 @@
+// Page layout
+$container-max-width: 1200px;
+$page-gutter: 20px;
+$section-padding: 3rem 0;
+$section-padding-medium: 6rem 0;
+$section-padding-large: 9rem 0;
+$block-spacing: 1.5rem;
+
+// Native helpers/spacing.scss map. Keep keys 0–6 and auto for saved blocks.
+$spacing-values: ("0": 0, "1": 0.25rem, "2": 0.5rem, "3": 0.75rem, "4": 1rem, "5": 1.5rem, "6": 3rem, "auto": auto);
+$column-gap: 0.75rem;
+
+// Native grid CSS variables: Bulma's $grip-gap and grid count are not !default.
+// Shared by Smart Grid and Fixed Grid; native has-N-cols modifiers still win.
+$grid-gap: 0.75rem;
+$grid-column-min: 9rem;
+$grid-column-count: 2;
+
+// WooCommerce catalog spacing. Column counts are set in the Customizer.
+$product-grid-column-gap: 1.5rem;
+$product-grid-row-gap: 3rem;
+
+// Buttons and form controls
+$control-height: 2.5em;
+$control-padding-vertical: calc(0.5em - var(--bulma-control-border-width));
+$control-padding-horizontal: calc(0.75em - var(--bulma-control-border-width));
+$button-padding-vertical: 0.5em;
+$button-padding-horizontal: 1em;
+
+// Content containers
+$box-padding: 1.25rem;
+$card-header-padding: 0.75rem 1rem;
+$card-content-padding: 1.5rem;
+$card-footer-padding: 0.75rem;
+
+// Bulma fixes these dimensions in CSS, so _index.scss exposes local variables.
+$tag-height: 2em;
+$tag-padding-horizontal: 0.75em;

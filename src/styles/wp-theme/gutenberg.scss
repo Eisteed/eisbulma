@@ -1,17 +1,11 @@
-.wp-block-group{
-    padding-bottom: 2rem;
+.entry-header {
+  text-align: center;
 }
 
-.entry-header{
-    text-align: center;
+h2.wp-block-heading {
+  margin-bottom: 1rem;
 }
 
-h2.wp-block-heading{
-    margin-bottom: 1rem;
-}
-
-.wp-block-buttons{
-    .button a{
-        color:inherit;
-    }
+.wp-block-search__inside-wrapper {
+  align-items: center;
 }

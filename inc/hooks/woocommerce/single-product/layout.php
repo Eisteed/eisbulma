@@ -91,7 +91,7 @@ function myshop_render_tabs_accordion()
  */
 function myshop_render_upsells_related()
 {
-    echo '<div class="mt-6">';
+    echo '<div class="product-recommendations has-background-main-bis p-4">';
     woocommerce_upsell_display(4, 4);
     woocommerce_output_related_products(['posts_per_page' => 4, 'columns' => 4]);
     echo '</div>';

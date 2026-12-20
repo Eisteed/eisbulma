@@ -13,8 +13,8 @@ defined('ABSPATH') || exit;
 add_action('woocommerce_before_quantity_input_field', 'my_qty_minus_button');
 function my_qty_minus_button()
 {
-    echo '<button type="button" class="button is-small qty-btn-minus"><span class="icon is-small">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#000000" viewBox="0 0 256 256">
+    echo '<button type="button" class="button is-small is-secondary is-soft qty-btn-minus" aria-label="' . esc_attr__('Decrease quantity', 'eisbulma') . '"><span class="icon is-small">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
                                                 <path d="M224,128a8,8,0,0,1-8,8H40a8,8,0,0,1,0-16H216A8,8,0,0,1,224,128Z"></path>
                                             </svg></span></button>';
 }
@@ -22,8 +22,8 @@ function my_qty_minus_button()
 add_action('woocommerce_after_quantity_input_field', 'my_qty_plus_button');
 function my_qty_plus_button()
 {
-    echo '<button type="button" class="button is-small qty-btn-plus"><span class="icon is-small">
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#000000" viewBox="0 0 256 256">
+    echo '<button type="button" class="button is-small is-secondary is-soft qty-btn-plus" aria-label="' . esc_attr__('Increase quantity', 'eisbulma') . '"><span class="icon is-small">
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
                                                 <path d="M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z"></path>
                                             </svg> </span></button>';
 }

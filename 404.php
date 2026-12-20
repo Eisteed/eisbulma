@@ -16,7 +16,7 @@ get_header();
 	<div class="content">
 		<p><?php esc_html_e('It looks like nothing was found at this location. Maybe try a search?', 'eisbulma'); ?></p>
 	</div>
-	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="button"><?php esc_html_e( 'Home', 'eisbulma' ); ?></a>
+	<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="button is-primary"><?php esc_html_e( 'Home', 'eisbulma' ); ?></a>
 
 </section>
 

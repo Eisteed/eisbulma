@@ -66,7 +66,13 @@ if (! function_exists('eisbulma_setup')) :
 		add_theme_support('responsive-embeds');
 
 		// WooCommerce support
-		add_theme_support('woocommerce');
+		add_theme_support('woocommerce', array(
+			'product_grid' => array(
+				'default_columns' => 4,
+				'min_columns'     => 1,
+				'max_columns'     => 6,
+			),
+		));
 		add_theme_support('wc-product-gallery-zoom');
 		add_theme_support('wc-product-gallery-lightbox');
 		add_theme_support('wc-product-gallery-slider');

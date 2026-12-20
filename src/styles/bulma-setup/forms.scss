@@ -1,0 +1,24 @@
+// Native form/shared.scss settings. Validation keeps Bulma's semantic palette:
+// .input/.textarea/.select.is-success or .is-danger, and .help.is-danger.
+// WordPress/WooCommerce validation markup belongs in their integrations.
+$input-placeholder-color: hsla(var(--bulma-text-h), var(--bulma-text-s), var(--bulma-text-strong-l), 0.3);
+$input-disabled-color: var(--bulma-text-weak);
+$input-disabled-background-color: var(--bulma-background);
+$input-disabled-border-color: var(--bulma-background);
+$input-disabled-placeholder-color: hsla(var(--bulma-text-h), var(--bulma-text-s), var(--bulma-text-weak-l), 0.3);
+$input-focus-h: var(--bulma-focus-h);
+$input-focus-s: var(--bulma-focus-s);
+$input-focus-l: var(--bulma-focus-l);
+$input-focus-shadow-size: var(--bulma-focus-shadow-size);
+$input-focus-shadow-alpha: var(--bulma-focus-shadow-alpha);
+// text-light is not a defined theme token in Bulma 1.0.4.
+$input-icon-color: var(--bulma-text-weak);
+$input-icon-hover-color: var(--bulma-text-weak);
+$input-icon-focus-color: var(--bulma-link);
+$input-arrow: var(--bulma-link);
+
+// Native form/tools.scss settings.
+$label-spacing: 0.5em;
+$label-weight: var(--bulma-weight-semibold);
+$help-size: var(--bulma-size-small);
+$field-block-spacing: 0.75rem;

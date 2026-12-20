@@ -1,6 +1,10 @@
 
 
-/* Simple Star Rating CSS */
+.woocommerce .comment-form-rating,
+.woocommerce .star-rating {
+  --star-color: var(--bulma-border);
+  --star-active: var(--bulma-warning-on-scheme);
+}
 /* Conteneur étoiles */
 .woocommerce .comment-form-rating p.stars {
   display: inline-flex;
@@ -24,31 +28,31 @@
   outline: none;
 }
 
-/* étoile grise par défaut (mask SVG) */
+/* Étoile inactive */
 .woocommerce .comment-form-rating p.stars a::before {
   content: "";
   position: absolute; inset: 0;
-  background-color: #ddd;
+  background-color: var(--star-color);
   mask: url('data:image/svg+xml;utf8,<svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M25.326 10.137a1.001 1.001 0 0 0-.807-.68l-7.34-1.066l-3.283-6.651c-.337-.683-1.456-.683-1.793 0L8.82 8.391L1.48 9.457a1 1 0 0 0-.554 1.705l5.312 5.178l-1.254 7.31a1.001 1.001 0 0 0 1.451 1.054L13 21.252l6.564 3.451a1 1 0 0 0 1.451-1.054l-1.254-7.31l5.312-5.178a.998.998 0 0 0 .253-1.024z"/></svg>') center / contain no-repeat;
   -webkit-mask: url('data:image/svg+xml;utf8,<svg viewBox="0 0 26 26" xmlns="http://www.w3.org/2000/svg"><path d="M25.326 10.137a1.001 1.001 0 0 0-.807-.68l-7.34-1.066l-3.283-6.651c-.337-.683-1.456-.683-1.793 0L8.82 8.391L1.48 9.457a1 1 0 0 0-.554 1.705l5.312 5.178l-1.254 7.31a1.001 1.001 0 0 0 1.451 1.054L13 21.252l6.564 3.451a1 1 0 0 0 1.451-1.054l-1.254-7.31l5.312-5.178a.998.998 0 0 0 .253-1.024z"/></svg>') center / contain no-repeat;
 }
 
-/* Hover : tout allume en jaune… */
+/* Survol des étoiles */
 .woocommerce .comment-form-rating p.stars:hover a::before {
-  background-color: #ffc107;
+  background-color: var(--star-active);
 }
 /* …et on éteint celles après la survolée */
 .woocommerce .comment-form-rating p.stars a:hover ~ a::before {
-  background-color: #ddd;
+  background-color: var(--star-color);
 }
 
 /* État sélectionné via JS (.selected sur p.stars + .active sur les liens <= note) */
 .woocommerce .comment-form-rating p.stars.selected a::before,
 .woocommerce .comment-form-rating p.stars a.active::before {
-  background-color: #ffc107;
+  background-color: var(--star-active);
 }
 .woocommerce .comment-form-rating p.stars a.active ~ a::before {
-  background-color: #ddd;
+  background-color: var(--star-color);
 }
 
 /* Focus clavier visible */
@@ -69,15 +73,15 @@
     content: "★";
     position: static;
     background: none;
-    color: #ddd;
+    color: var(--star-color);
   }
   .woocommerce .comment-form-rating p.stars:hover a::before,
   .woocommerce .comment-form-rating p.stars.selected a::before,
   .woocommerce .comment-form-rating p.stars a.active::before {
-    color: #ffc107;
+    color: var(--star-active);
   }
   .woocommerce .comment-form-rating p.stars a.active ~ a::before {
-    color: #ddd;
+    color: var(--star-color);
   }
 }
 
@@ -85,8 +89,6 @@
 
 .woocommerce .star-rating {
   --star-size: 1rem;
-  --star-color: #ddd;
-  --star-active: #3c94ca; 
   --star-gap: 0px;
 
   display: block;
@@ -123,16 +125,16 @@
   align-items: center;
   gap: .25rem;
   font-size: .9rem;
-  color: var(--star-active);
 }
 
 .woocommerce .woocommerce-product-rating .woocommerce-review-link {
-  color: var(--star-active);
+  color: var(--bulma-link-text);
   text-decoration: none;
   font-weight: 600;
   font-size: .9em;
 }
 .woocommerce .woocommerce-product-rating .woocommerce-review-link:hover {
+  color: var(--bulma-link-text-hover);
   text-decoration: underline;
 }
 

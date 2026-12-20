@@ -1,4 +1,4 @@
-<?
+<?php
 //////////////////////////////////////////////
 //  VITE DEV & BUILD						//
 //	Use vite dev server if running			//
@@ -79,12 +79,12 @@ function eisbulma_scripts()
     }
     // FLOATING CART
     $cart_params = [
-        'ajax_url' => admin_url('admin-ajax.php'),
+        'wc_ajax_url' => class_exists('WC_AJAX') ? WC_AJAX::get_endpoint('%%endpoint%%') : '',
         'floating_cart_nonce' => wp_create_nonce('floating_cart_nonce'),
-        'cart_quantity_nonce' => wp_create_nonce('cart_quantity_nonce'),
         'i18n' => [
             'in_cart' => esc_html__('In Cart', 'eisbulma'),
-            'cart_empty' => esc_html__('Your cart is empty', 'eisbulma'),
+            'adding' => __('Ajout au panier en cours…', 'eisbulma'),
+            'error' => __('Impossible de confirmer la mise à jour. Vérifiez votre panier.', 'eisbulma'),
         ],
     ];
 
@@ -178,10 +178,10 @@ add_action('enqueue_block_editor_assets', function () {
     if (is_ViteRunning()) {
         // DEV MODE
         wp_enqueue_script('vite-client', 'https://' . $vite_server_url . '/@vite/client', [], null, true);
-        wp_enqueue_script('eis-editor', 'https://' . $vite_server_url . '/src/js/gutenberg-bulma.js', ['wp-blocks', 'wp-element', 'wp-components', 'wp-editor'], null, true);
+        wp_enqueue_script('eis-editor', 'https://' . $vite_server_url . '/src/js/editor/gutenberg-bulma.js', ['wp-hooks', 'wp-compose', 'wp-element'], null, true);
     } else {
         // PROD MODE
-        $entry = eis_manifest_entry('src/js/gutenberg-bulma.js');
+        $entry = eis_manifest_entry('src/js/editor/gutenberg-bulma.js');
         if ($entry) {
             if (!empty($entry['css'])) {
                 foreach ($entry['css'] as $index => $href) {
@@ -194,7 +194,7 @@ add_action('enqueue_block_editor_assets', function () {
                 }
             }
             if (!empty($entry['js'])) {
-                wp_enqueue_script('eis-editor', $entry['js'], ['wp-blocks', 'wp-element', 'wp-components', 'wp-editor'], null, true);
+                wp_enqueue_script('eis-editor', $entry['js'], ['wp-hooks', 'wp-compose', 'wp-element'], null, true);
             }
         }
     }

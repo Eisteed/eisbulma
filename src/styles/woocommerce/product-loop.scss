@@ -1,3 +1,6 @@
+@use "bulma/sass/utilities/mixins";
+@use "../bulma-setup/spacing";
+
 .woocommerce-products-header {
   display: none;
 }
@@ -6,18 +9,35 @@
   --bulma-column-gap: 0;
 }
 
-.products {
+.products.grid {
+  --bulma-grid-column-count: 2;
+  --bulma-grid-gap: #{spacing.$product-grid-column-gap};
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
+  grid-template-columns: repeat(var(--bulma-grid-column-count), minmax(0, 1fr));
+  row-gap: #{spacing.$product-grid-row-gap};
+
+  @for $count from 1 through 6 {
+    @include mixins.mobile {
+      &.is-mobile-#{$count}-cols { --bulma-grid-column-count: #{$count}; }
+    }
+    @include mixins.tablet-only {
+      &.is-tablet-#{$count}-cols { --bulma-grid-column-count: #{$count}; }
+    }
+  }
+  @include mixins.desktop {
+    @for $count from 1 through 12 {
+      &.columns-#{$count} { --bulma-grid-column-count: #{$count}; }
+    }
+  }
+
+  > .product { display: flex; min-width: 0; }
 }
 
 .woocommerce {
   .card.woocommerce-loop-product__link {
     .button {
-      border-top-left-radius: 0px;
-      border-top-right-radius: 0px;
       border: none;
       width: 100%;
     }
@@ -38,20 +58,24 @@
     .woocommerce-loop-product__title {
       font-size: 1rem;
       font-weight: bold;
-      text-transform: lowercase;
+      font-family: var(--bulma-family-primary);
+      text-transform: none;
+      overflow-wrap: anywhere;
     }
 
-    .card {
-      aspect-ratio: 1;
+    .price {
+      margin-bottom: 0;
     }
 
     .card-image {
       overflow: hidden;
       position: relative;
-      background-color: var(--bulma-secondary-95);
+      aspect-ratio: 1;
+      background-color: var(--bulma-scheme-main-bis);
 
       img {
-        object-fit: cover;
+        display: block;
+        object-fit: contain;
         object-position: center;
         width: 100%;
         height: 100%;
@@ -84,7 +108,6 @@
 
     .onsale {
       transform: rotateZ(-10deg) translate(-1rem, -1rem);
-      color: white;
       top: 0.75rem;
       left: 0.75rem;
       z-index: 10;
@@ -99,4 +122,8 @@
       width: 100%;
     }
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .woocommerce .woocommerce-loop-product__link .card-image img { transition: none; }
 }

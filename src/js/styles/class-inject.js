@@ -12,25 +12,17 @@
             add: ['notification', 'is-success']
         },
         {
-            selector: '.wc-block-components-checkout-place-order-button',
-            remove: [''],
-            add: ['button', 'is-secondary']
-        },
-        {
-            selector: '',
-            remove: [],
-            add: ['button', 'is-secondary']
-        },
-        {
-            selector: '.single_add_to_cart_button',
-            remove: [],
-            add: ['button', 'is-secondary']
+            // Product pages, classic WooCommerce and Cart/Checkout blocks.
+            selector: '.single_add_to_cart_button, .wc-proceed-to-checkout .checkout-button, #place_order, ' +
+                '.wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button',
+            remove: ['is-secondary'],
+            add: ['button', 'is-primary']
         },
 
         {
             selector: '.wc-block-components-checkout-return-to-cart-button',
-            remove: [],
-            add: ['button']
+            remove: ['is-primary'],
+            add: ['button', 'is-secondary']
         },
         {
             selector: ['.woocommerce-order-details', '.woocommerce-customer-details'],
@@ -235,7 +227,11 @@
         classMap.forEach(function (rule) {
             if (!rule.selector) return;
 
+            // A fragment update can insert the button itself or a whole subtree.
             var elements = context.querySelectorAll(rule.selector);
+            if (context instanceof Element && context.matches(rule.selector)) {
+                elements = [context, ...elements];
+            }
             if (!elements.length) return;
 
             elements.forEach(function (el) {

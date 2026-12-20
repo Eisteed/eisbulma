@@ -64,32 +64,14 @@ export default defineConfig(({ mode, command }) => {
         input: {
           main: path.resolve(__dirname, 'src/js/main.js'),
           classInject: path.resolve(__dirname, 'src/js/styles/class-inject.js'),
+          editor: path.resolve(__dirname, 'src/js/editor/gutenberg-bulma.js'),
         },
       },
     },
 
     css: {
       devSourcemap: true,
-      preprocessorOptions: {
-        scss: {
-          additionalData: `
-            @use "sass:math";
-
-            // Colors from .env (fallback to defaults if not set)
-            $primary: ${env.COLOR_PRIMARY || '#d8002b'};
-            $secondary: ${env.COLOR_SECONDARY || '#296795'};
-            $link: ${env.COLOR_LINK || '#af1c39'};
-            $text: ${env.COLOR_TEXT || '#aab1bf'};
-            $info: ${env.COLOR_INFO || '#5972bd'};
-            $success: ${env.COLOR_SUCCESS || '#6fbd69'};
-            $warning: ${env.COLOR_WARNING || '#c6cd5b'};
-            $danger: ${env.COLOR_DANGER || '#ad6767'};
-            $grey-dark: ${env.COLOR_GREY_DARK || '#252525'};
-            $grey-light: ${env.COLOR_GREY_LIGHT || '#c4c4c4'};
-            $grey-lighter: ${env.COLOR_GREY_LIGHTER || '#e9e9e9'};
-          `,
-        },
-      },
+      // Both Vite and the editor Sass CLI use src/styles/bulma-setup.
     },
 
     resolve: {
@@ -106,6 +88,7 @@ export default defineConfig(({ mode, command }) => {
         'template/**/*.php',
         'inc/**/*.php',
         'hooks/**/*.php',
+        'src/fonts/fonts-urls.json',
       ]),
     ],
 
@@ -113,10 +96,10 @@ export default defineConfig(({ mode, command }) => {
       host: HOST,
       port: PORT,
       strictPort: true,
-      https: {
+      https: isDev ? {
         key: readFileSync(HTTPS_KEY_PATH),
         cert: readFileSync(HTTPS_CERT_PATH),
-      },
+      } : undefined,
       origin: `https://${HOST}:${PORT}`,
       hmr: {
         protocol: 'wss',

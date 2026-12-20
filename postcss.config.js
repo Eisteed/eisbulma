@@ -1,91 +1,116 @@
 const cssnano = require('cssnano');
-const pruneVar = require('postcss-prune-var');
 const autoprefixer = require('autoprefixer');
 const purgecss = require('@fullhuman/postcss-purgecss').default;
 
-module.exports = {
+module.exports = ({ env }) => ({
   plugins: [
     autoprefixer(),
 
-    purgecss({
-      content: [
-        // include all theme php/js so extractor sees the classes
-        './**/*.php',
-        './src/js/**/*.js',
-        '!./node_modules/**',
-      ],
-
-      safelist: {
-
-        standard: [
-          // WP defaults
-          'alignleft', 'alignright', 'aligncenter', 'alignwide', 'alignfull',
-          'screen-reader-text', 'sticky', 'gallery-caption', 'bypostauthor',
-          'logged-in', 'admin-bar',
-          /^img$/,
-          /^svg$/,
-
-          // Menus/widgets
-          'menu-item-has-children', 'current-menu-item', 'current-menu-parent',
-          'current-menu-ancestor', 'current-page-parent', 'current-page-ancestor',
-          'sub-menu', 'children',
-
-          // Bulma state toggles & colors & sizes
-          'is-active', 'is-loading', 'is-hidden', 'is-visible', 'is-expanded', 'is-selected', 'is-clipped',
-          'is-primary', 'is-success', 'is-info', 'is-warning', 'is-danger', 'is-link', 'is-small', 'is-medium', 'is-large',
-
-          // Bulma modal
-          'modal', 'modal-background',
-
-          // Content stuff that can be used in gutenberg
-          'columns', 'column', 'content', 'blockquote', 'pre', 'p', 'ul', 'ol', 'dl',
-          'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'thead', 'tfoot', 'tbody', 'tr', 'th', 'td',
-          'img', 'video', 'figure', 'figcaption', 'abbr', 'code', 'sup', 'sub', 'strong', 'em', 'small', 'a',
-
-          // WooCommerce — keep everything starting with woocommerce
-          /^woocommerce/,
-          'flex-control-nav.flex-control-thumbs',
-          'flex-control-nav', 'flex-control-thumbs',
-          'wc-block-components-button',
-
-          // Custom
-          'is-fullwidth-breakout',
-
+    // Keep every class and readable CSS during development.
+    ...(env === 'production' ? [
+      purgecss({
+        content: [
+          // Scan theme sources for literal classes.
+          './**/*.php',
+          './src/js/**/*.js',
+          './src/styles/gutenberg-editor/bulma-blocks.json',
+          './inc/custom/purgecss.html',
+          '!./node_modules/**',
         ],
-        greedy: [
-          /woocommerce/,
-          /embla/,
-          /aos/,
-        ],
-      },
 
-      // remove unless you truly need ALL animations/vars
-      keyframes: true,
-      variables: true,
-      fontFace: true,
+        safelist: {
+          standard: [
+            // WP defaults
+            'alignleft', 'alignright', 'aligncenter', 'alignwide', 'alignfull',
+            'screen-reader-text', 'sticky', 'gallery-caption', 'bypostauthor',
+            'logged-in', 'admin-bar', 'wp-admin',
 
-      // robust extractor for PHP/JS
-      defaultExtractor: content =>
-        content.match(/[\w-/:]+(?<!:)/g) || [],
+            // Menus/widgets
+            'menu-item-has-children', 'current-menu-item', 'current-menu-parent',
+            'current-menu-ancestor', 'current-page-parent', 'current-page-ancestor',
+            'sub-menu', 'children',
 
-      // Explicitly drop whole families you don’t use
-      blocklist: [
-        // If not used in your theme, uncomment:
-        // /^breadcrumb/, /^dropdown/, /^menu/, /^tabs/, /^pagination/,
-        // /^progress/, /^table/, /^tag/, /^level/, /^media/, /^notification/,
-      ],
-    }),
+            // Bulma states, component colors and sizes
+            'is-active', 'is-loading', 'is-hidden', 'is-visible', 'is-expanded', 'is-selected', 'is-clipped',
+            'is-primary', 'is-success', 'is-info', 'is-warning', 'is-danger', 'is-link', 'is-small', 'is-medium', 'is-large',
+            'is-secondary', 'is-tertiary', 'is-soft', 'is-bold', 'is-outlined',
 
-    pruneVar(),
+            // Color, surface and text helpers.
+            /^has-(text|background)-(primary|secondary|tertiary|link|info|success|warning|danger)(?:-(invert|soft|bold|light|dark|on-scheme)(?:-invert)?)?$/,
+            /^has-(text|background)-primary-\d+(?:-invert)?$/,
+            /^has-(background-(main(?:-bis|-ter)?|invert)|text-(weak|strong|invert))$/,
 
-    cssnano({
-      preset: ['default', {
-        discardComments: { removeAll: true },
-        zindex: false,              // safer for WP
-        reduceInitial: false,       // keep initial for compatibility
-        calc: { precision: 5 },     // safe calc folding
-        normalizeString: { preferredQuote: 'single' },
-      }]
-    }),
+            // Spacing and responsive font sizes.
+            /^(m|p)(t|r|b|l|x|y)?-\d+$/,
+            /^m(t|r|b|l|x|y)?-auto$/,
+            /^is-size-[1-7](?:-(mobile|tablet|touch|desktop|widescreen|fullhd))?$/,
+
+            // Documented design-system components and modifiers stored in blocks.
+            'is-current', 'is-skeleton', 'has-skeleton',
+            'help', 'has-icons-left', 'has-icons-right', 'is-left', 'is-right',
+            'grid', 'cell', 'fixed-grid',
+            /^has-(?:[1-9]|1[0-2])-cols(?:-(mobile|tablet|desktop|widescreen|fullhd))?$/,
+            /^is-col-min-(?:[1-9]|[12][0-9]|3[0-2])$/,
+            /^is-(?:column-gap|row-gap|gap)-[0-8](?:\.5)?$/,
+            'image', 'icon', 'icon-text', 'has-ratio', 'is-square',
+            /^is-\d+x\d+$/,
+            /^is-\d+by\d+$/,
+            /^is-[1-7]$/,
+            /^skeleton(?:-|$)/,
+            /^tabs(?:-|$)/,
+            /^pagination(?:-|$)/,
+            /^breadcrumb(?:-|$)/,
+            /^menu(?:-|$)/,
+            /^panel(?:-|$)/,
+            'progress',
+
+            // Keep complete modal markup available for dynamically opened content.
+            /^modal(?:-|$)/,
+
+            // Content stuff that can be used in gutenberg
+            'columns', 'column', 'content', 'blockquote', 'pre', 'p', 'ul', 'ol', 'dl',
+            'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'table', 'thead', 'tfoot', 'tbody', 'tr', 'th', 'td',
+            'img', 'svg', 'video', 'figure', 'figcaption', 'abbr', 'code', 'sup', 'sub', 'strong', 'em', 'small', 'a',
+
+            // WooCommerce gallery and block controls
+            /^columns-(?:[1-9]|1[0-2])$/,
+            /^is-(mobile|tablet)-[1-6]-cols$/,
+            'flex-control-nav', 'flex-control-thumbs',
+            'wc-block-components-button',
+
+            // Custom
+            'is-fullwidth-breakout',
+            'eyebrow', 'reverse-on-mobile', 'wp-element-caption', 'notification', 'text-link',
+            'button', 'buttons', 'title', 'subtitle', 'section', 'container',
+            'hero', 'hero-body', 'card', 'card-image', 'card-content', 'card-footer',
+            'box', 'tag', 'field', 'label', 'control', 'input', 'textarea', 'select',
+          ],
+          // Preserve complete selectors for markup generated by WordPress and plugins.
+          greedy: [
+            /wp-block/,
+            /woocommerce/,
+            /embla/,
+            /aos/,
+          ],
+        },
+
+        keyframes: true,
+        variables: true,
+        fontFace: true,
+
+        // Extract literal tokens from PHP, JavaScript and block configuration.
+        defaultExtractor: content =>
+          content.match(/[\w-/:]+(?<!:)/g) || [],
+      }),
+
+      cssnano({
+        preset: ['default', {
+          discardComments: { removeAll: true },
+          reduceInitial: false,       // keep initial for compatibility
+          calc: { precision: 5 },     // safe calc folding
+          normalizeString: { preferredQuote: 'single' },
+        }]
+      }),
+    ] : []),
   ],
-};
+});

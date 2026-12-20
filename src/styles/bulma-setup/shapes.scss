@@ -1,0 +1,28 @@
+// Shared radii. Bulma's is-rounded modifier keeps using radius-rounded.
+$radius-small: 0.25rem;
+$radius: 0.375rem;
+$radius-medium: 0.5rem;
+$radius-large: 0.75rem;
+$radius-rounded: 9999px;
+
+// Component shapes; use var(--bulma-radius-*) to follow the shared scale.
+$control-radius: var(--bulma-radius);
+$control-radius-small: var(--bulma-radius-small);
+$control-border-width: 1px;
+$button-radius: var(--bulma-control-radius);
+$button-border-style: solid;
+$input-radius: var(--bulma-radius);
+$box-radius: var(--bulma-radius-large);
+$card-radius: var(--bulma-radius-large);
+$tag-radius: var(--bulma-radius);
+
+// Secondary components follow the same scale; is-rounded remains native.
+$tabs-boxed-link-radius: var(--bulma-radius);
+$tabs-toggle-link-radius: var(--bulma-radius);
+$menu-item-radius: var(--bulma-radius-small);
+$notification-radius: var(--bulma-radius);
+$panel-radius: var(--bulma-radius-large);
+$panel-heading-radius: var(--bulma-radius);
+$skeleton-radius: var(--bulma-radius-small);
+$navbar-dropdown-radius: var(--bulma-radius);
+$navbar-dropdown-boxed-radius: var(--bulma-radius);

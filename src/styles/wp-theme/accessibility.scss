@@ -1,3 +1,5 @@
+@use "../bulma-setup/layers";
+
 .screen-reader-text {
 	border: 0;
 	clip: rect(1px, 1px, 1px, 1px);
@@ -11,12 +13,12 @@
 	word-wrap: normal !important; /* Many screen reader and browser combinations announce broken words as they would appear visually. */
 
 	&:focus {
-		background-color: #f1f1f1;
+		background-color: var(--bulma-scheme-main);
 		border-radius: 3px;
-		box-shadow: 0 0 2px 2px rgba(0, 0, 0, 0.6);
+		box-shadow: 0 0 2px 2px var(--bulma-primary);
 		clip: auto !important;
 		clip-path: none;
-		color: #21759b;
+		color: var(--bulma-link-text);
 		display: block;
 		font-size: 14px;
 		font-size: 0.875rem;
@@ -28,10 +30,10 @@
 		text-decoration: none;
 		top: 5px;
 		width: auto;
-		z-index: 100000;
+		z-index: layers.$skip-link-z;
 	}
 }
 
-#content[tabindex="-1"]:focus {
+#main[tabindex="-1"]:focus {
 	outline: 0;
 }

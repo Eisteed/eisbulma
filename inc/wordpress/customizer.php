@@ -43,6 +43,39 @@ function eisbulma_customize_register($wp_customize)
 
 add_action('customize_register', 'eisbulma_customize_register');
 
+/** Responsive catalog columns complement WooCommerce's desktop setting. */
+function eisbulma_customize_product_grid($wp_customize)
+{
+	if (!class_exists('WooCommerce')) {
+		return;
+	}
+
+	foreach (array(
+		'mobile' => array('default' => 2, 'label' => __('Colonnes sur mobile', 'eisbulma')),
+		'tablet' => array('default' => 3, 'label' => __('Colonnes sur tablette', 'eisbulma')),
+	) as $screen => $control) {
+		$id = 'eisbulma_product_columns_' . $screen;
+		$wp_customize->add_setting($id, array(
+			'default'           => $control['default'],
+			'sanitize_callback' => 'eisbulma_sanitize_product_columns',
+			'transport'         => 'refresh',
+		));
+		$wp_customize->add_control($id, array(
+			'label'       => $control['label'],
+			'section'     => 'woocommerce_product_catalog',
+			'type'        => 'number',
+			'input_attrs' => array('min' => 1, 'max' => 6, 'step' => 1),
+			'priority'    => 55,
+		));
+	}
+}
+add_action('customize_register', 'eisbulma_customize_product_grid', 20);
+
+function eisbulma_sanitize_product_columns($value)
+{
+	return max(1, min(6, absint($value)));
+}
+
 /**
  * Render the site title for the selective refresh partial.
  *

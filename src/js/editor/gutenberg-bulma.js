@@ -1,87 +1,37 @@
-( function( hooks, compose, element ) {
-    const { addFilter } = hooks;
-    const { createHigherOrderComponent } = compose;
-    const { createElement: el } = element;
+import '../../styles/gutenberg-editor/palette.scss';
+import { buttonColors, buttonStyles } from '../../styles/gutenberg-editor/bulma-blocks.json';
 
-    // Ajoute classes/inline styles au wrapper du bloc core/button dans l'éditeur
-    const withButtonWrapperMirroring = createHigherOrderComponent( ( BlockListBlock ) => {
-        return ( props ) => {
-            if ( props.name !== 'core/button' ) {
-                return el( BlockListBlock, props );
-            }
+const { hooks, compose, element } = window.wp;
 
-            const attrs = props.attributes || {};
-            const {
-                className: origClass = '',
-                textColor,
-                backgroundColor,
-                style = {},
-            } = attrs;
+// Gutenberg owns the editable link. Mirror its appearance on the editor wrapper.
+const withButtonStyles = compose.createHigherOrderComponent((BlockListBlock) => (props) => {
+    if (props.name !== 'core/button') {
+        return element.createElement(BlockListBlock, props);
+    }
 
-            // Classes utilitaires WP (presets)
-            const mirrorClasses = [];
-            if ( backgroundColor ) {
-                mirrorClasses.push( `has-${ backgroundColor }-background-color`, 'has-background' );
-            }
-            if ( textColor ) {
-                mirrorClasses.push( `has-${ textColor }-color`, 'has-text-color' );
-            }
+    const { backgroundColor, textColor, style, className = '' } = props.attributes;
+    const classes = className.split(/\s+/);
+    const variant = classes.map(name => buttonStyles[name]).find(Boolean);
+    const background = buttonColors[backgroundColor] ||
+        (backgroundColor && `has-${backgroundColor}-background-color`);
+    const isDefault = !background && !variant && !style?.color &&
+        !classes.some(name => Object.values(buttonColors).includes(name));
 
-            // Gestion des couleurs personnalisées (non-présélection)
-            // -> on pousse en inline style sur le wrapper pour l’aperçu éditeur
-            const customBg = style?.color?.background || null;
-            const customText = style?.color?.text || null;
+    return element.createElement(BlockListBlock, {
+        ...props,
+        className: [
+            props.className, 'button', variant, background,
+            isDefault && 'is-primary', textColor && `has-${textColor}-color`,
+        ].filter(Boolean).join(' '),
+        wrapperProps: {
+            ...props.wrapperProps,
+            style: {
+                ...props.wrapperProps?.style,
+                ...(style?.color?.background && { backgroundColor: style.color.background }),
+                ...(style?.color?.text && { color: style.color.text }),
+            },
+        },
+    });
+}, 'withButtonStyles');
 
-            // Fusion des classes sur le wrapper .wp-block-button
-            const mergedClass = [ origClass, ...mirrorClasses ]
-                .filter(Boolean)
-                .join(' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-
-            // Merge éventuels wrapperProps existants
-            const mergedWrapperProps = {
-                ...(props.wrapperProps || {}),
-                style: {
-                    ...(props.wrapperProps?.style || {}),
-                    ...(customBg ? { backgroundColor: customBg } : {}),
-                    ...(customText ? { color: customText } : {}),
-                }
-            };
-
-            return el( BlockListBlock, {
-                ...props,
-                className: mergedClass,
-                wrapperProps: mergedWrapperProps
-            } );
-        };
-    }, 'withButtonWrapperMirroring' );
-
-    addFilter(
-        'editor.BlockListBlock',
-        'your-namespace/mirror-core-button-classes-in-editor',
-        withButtonWrapperMirroring
-    );
-
-    // (Optionnel) Mirroring pour un wrapper custom ".button" si tu l’utilises dans l’éditeur
-    // Ici on ajoute les mêmes classes sur BlockListBlock de core/button ET une classe ".button" si tu veux l’aperçu identique.
-    const withOptionalCustomWrapperClass = createHigherOrderComponent( ( BlockListBlock ) => {
-        return ( props ) => {
-            if ( props.name !== 'core/button' ) return el( BlockListBlock, props );
-            const mergedClass = [ props.className, 'button' ]
-                .filter(Boolean)
-                .join(' ')
-                .replace(/\s+/g, ' ')
-                .trim();
-            return el( BlockListBlock, { ...props, className: mergedClass } );
-        };
-    }, 'withOptionalCustomWrapperClass' );
-
-    // Décommente si tu veux forcer .button dans l’éditeur
-    // addFilter(
-    //   'editor.BlockListBlock',
-    //   'your-namespace/add-button-class-in-editor',
-    //   withOptionalCustomWrapperClass
-    // );
-
-} )( window.wp.hooks, window.wp.compose, window.wp.element );
+hooks.addFilter('editor.BlockListBlock', 'eisbulma/button-styles', withButtonStyles);

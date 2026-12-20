@@ -24,12 +24,13 @@
     "buildNumber": 42
   },
   "scripts": {
+    "demo": "node doc/palette-server.mjs",
     "dev": "concurrently \"vite\" \"npm run watch:editor\"",
     "watch:editor": "sass --watch src/styles/gutenberg-editor/gutenberg-editor-bulma.scss:src/styles/gutenberg-editor/gutenberg-editor-bulma.css --no-source-map --load-path=node_modules",
     "build:editor": "sass src/styles/gutenberg-editor/gutenberg-editor-bulma.scss:src/styles/gutenberg-editor/gutenberg-editor-bulma.css --no-source-map --load-path=node_modules",
-    "build": "cross-env NODE_ENV=production vite build",
+    "build": "npm run build:editor && cross-env NODE_ENV=production vite build",
     "upload": "node upload.mjs",
-    "deploy": "npm run build:editor && npm run build && npm run upload",
+    "deploy": "npm run build && npm run upload",
     "preview": "vite preview --host"
   },
   "repository": {
@@ -46,15 +47,11 @@
   "homepage": "https://github.com/Eisteed/eisbulma#readme",
   "dependencies": {
     "aos": "^2.3.4",
-    "bulma": "^1.0.4",
+    "bulma": "github:jgthms/bulma#7e6e20c230b07d75ee794ad2b7ecc84bbe4292f6",
     "dotenv": "^17.2.3",
     "embla-carousel": "^8.6.0",
     "embla-carousel-auto-height": "^8.6.0",
     "embla-carousel-autoplay": "^8.6.0",
-    "glider-js": "^1.7.9",
-    "keen-slider": "^6.8.6",
-    "lucide": "^0.548.0",
-    "swiper": "^12.0.3",
     "vite": "^7.1.4"
   }
 }

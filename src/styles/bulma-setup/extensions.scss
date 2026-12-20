@@ -1,10 +1,103 @@
 
 
-@media (max-width: var(--bulma-mobile)){
+@use "breakpoints";
+@use "content";
+@use "typography";
+@use "spacing";
+@use "bulma/sass/helpers/color";
+
+// Bulma hardcodes semantic heading sizes inside .content. Reuse its type scale
+// and title settings while preserving native .title/.subtitle size modifiers.
+h1, h2, h3, h4, h5, h6,
+.content :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--bulma-family-secondary);
+  color: var(--bulma-text-strong);
+  font-weight: #{typography.$heading-weight};
+  line-height: #{typography.$heading-line-height};
+}
+
+@for $i from 1 through 6 {
+  h#{$i}, .content h#{$i} { font-size: var(--bulma-size-#{$i}); }
+}
+h1, .content h1 { line-height: #{content.$h1-line-height}; }
+
+// .content hN otherwise overrides Bulma's title rules through specificity.
+.content .title, .content .subtitle {
+  font-family: var(--bulma-title-family);
+  color: var(--bulma-title-color);
+  font-size: var(--bulma-title-size);
+  font-weight: var(--bulma-title-weight);
+  line-height: var(--bulma-title-line-height);
+}
+.content .subtitle {
+  font-family: var(--bulma-subtitle-family);
+  color: var(--bulma-subtitle-color);
+  font-size: var(--bulma-subtitle-size);
+  font-weight: var(--bulma-subtitle-weight);
+  line-height: var(--bulma-subtitle-line-height);
+}
+@for $i from 1 through 7 {
+  .content .title.is-#{$i}, .content .subtitle.is-#{$i} {
+    font-size: var(--bulma-size-#{$i});
+  }
+}
+
+// Keep editorial link styling off buttons and tags, including Gutenberg wrappers.
+.content a:not(:where(.button, .button a, .wp-element-button, .text-link, .tag)) {
+  text-decoration: #{content.$link-decoration};
+  &:hover, &:focus-visible { color: var(--bulma-link-text-hover); }
+  &:active { color: var(--bulma-link-text-active); }
+}
+
+// Match native default specificity; is-col-min-* and has-N-cols still win.
+.grid {
+  --bulma-grid-gap: #{spacing.$grid-gap};
+  --bulma-grid-column-min: #{spacing.$grid-column-min};
+}
+.fixed-grid > .grid {
+  --bulma-grid-column-count: #{spacing.$grid-column-count};
+}
+
+// Bulma's spinners and skeleton pulse have no reduced-motion setting.
+@media (prefers-reduced-motion: reduce) {
+  .button.is-loading::after,
+  .control.is-loading::after,
+  .select.is-loading::after,
+  .loader,
+  .is-skeleton,
+  .has-skeleton::after,
+  .skeleton-block,
+  .skeleton-lines > div,
+  .progress:indeterminate {
+    animation: none;
+  }
+  .progress:indeterminate {
+    background-image: none;
+  }
+}
+
+// Match the priority of Bulma's native color helpers.
+.has-background-main     { background-color: var(--bulma-scheme-main) !important; }
+.has-background-main-bis { background-color: var(--bulma-scheme-main-bis) !important; }
+.has-background-main-ter { background-color: var(--bulma-scheme-main-ter) !important; }
+.has-background-invert   { background-color: var(--bulma-scheme-invert) !important; }
+
+.has-text-weak   { color: var(--bulma-text-weak) !important; }
+.has-text-strong { color: var(--bulma-text-strong) !important; }
+.has-text-invert { color: var(--bulma-text-invert) !important; }
+
+// CSS custom properties cannot be used in media query conditions.
+@media (max-width: (breakpoints.$tablet - 1px)){
   .columns.reverse-on-mobile {     display: flex;
     flex-direction: column-reverse; }
 }
 
+/* Fallback for older browsers */
+.is-fullwidth-breakout{
+  width: 100vw !important;
+  margin-left: calc(50% - 50vw) !important;
+  margin-right: calc(50% - 50vw) !important;
+}
 /* Modern, more accurate: device viewport size */
 @supports (width: 100dvw) {
   .is-fullwidth-breakout{
@@ -12,12 +105,6 @@
     margin-left: calc(50% - 50dvw) !important;
     margin-right: calc(50% - 50dvw) !important;
   }
-}
-/* Fallback for older browsers */
-.is-fullwidth-breakout{
-  width: 100vw !important;
-  margin-left: calc(50% - 50vw) !important;
-  margin-right: calc(50% - 50vw) !important;
 }
 
 /* Centered Menu */

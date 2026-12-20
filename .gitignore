@@ -1,5 +1,10 @@
 node_modules
 .vscode
 .env
+.env.*
+!.env.example
 /inc/custom/
-/src/styles/custom/
+/src/styles/custom/*
+!/src/styles/custom/_index.scss
+/src/js/custom/
+*.log

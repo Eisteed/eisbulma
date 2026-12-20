@@ -1,0 +1,20 @@
+// Component shadows
+$box-shadow: var(--bulma-shadow);
+$card-shadow: none;
+$card-header-shadow: none;
+$input-shadow: none;
+$panel-shadow: var(--bulma-shadow);
+$dropdown-content-shadow: var(--bulma-shadow);
+
+// Native base/skeleton.scss and elements/progress.scss settings.
+$skeleton-background: var(--bulma-border);
+$skeleton-block-min-height: 4.5em;
+$skeleton-lines-gap: 0.75em;
+$skeleton-line-height: 0.75em;
+$progress-indeterminate-duration: 1.5s;
+$loading-color: var(--bulma-border);
+
+// Native Bulma transition defaults
+$duration: 294ms;
+$speed: 86ms;
+$easing: ease-out;

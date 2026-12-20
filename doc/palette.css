@@ -1,0 +1,57 @@
+﻿:root { color-scheme: light; font: 14px/1.5 "Segoe UI", Arial, sans-serif; color: #233047; background: #edf0f5; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+a { color: #4258d0; }
+button { border: 1px solid #cbd2df; border-radius: 6px; background: white; color: #233047; padding: .55rem .75rem; }
+button:hover { background: #edf0ff; border-color: #687adc; }
+button:disabled { opacity: .45; cursor: default; }
+:focus-visible { outline: 3px solid #6078ee; outline-offset: 3px; }
+input, select { min-width: 0; width: 100%; padding: .6rem; border: 1px solid #cbd2df; border-radius: 6px; background: white; color: #233047; }
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+code { overflow-wrap: anywhere; }
+.studio-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1rem 1.6rem; color: #d3dcf0; background: #172338; }
+.studio-header a { color: inherit; text-decoration: none; }
+.studio-header p { margin: 0; font-size: .9rem; }
+.studio-brand { display: flex; align-items: center; gap: .7rem; font-size: 1.4rem; font-weight: 700; }
+.studio-brand > span { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 7px; color: #172338; background: #b7c5ff; }
+.studio-brand small { font-size: .62rem; font-weight: 500; letter-spacing: .12em; margin-left: .5rem; }
+.studio { display: grid; grid-template-columns: 350px minmax(0, 1fr); }
+.settings { height: calc(100dvh - 65px); overflow: auto; padding: 1.5rem; border-right: 1px solid #d5dce7; background: #fafbfd; }
+.settings-intro p, .export-panel p { color: #606e84; }
+.eyebrow { font-size: .65rem; font-weight: 700; letter-spacing: .13em; color: #5e6f99; margin: 0 0 .4rem; }
+h1 { font-size: 1.6rem; letter-spacing: -.025em; line-height: 1.2; margin: 0; }
+h2 { font-size: 1.05rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .75rem; }
+#random-all { color: white; background: #4258d0; border-color: #4258d0; flex: 1; }
+.search-label { margin-top: 1.5rem; }
+#settings-groups { margin-top: 1rem; }
+.settings-group { border-top: 1px solid #d5dce7; padding-block: .9rem; }
+.settings-group summary { cursor: pointer; font-weight: 700; }
+.settings-group summary small { font-weight: 400; color: #606e84; margin-left: .5rem; }
+.group-description { font-size: .85rem; color: #606e84; }
+.group-actions { display: flex; gap: .5rem; margin-block: .75rem; }
+.group-actions button { padding: .3rem .6rem; font-size: .8rem; }
+.setting { margin-top: .9rem; }
+.setting label { font: .78rem/1.5 Consolas, monospace; overflow-wrap: anywhere; }
+.setting-controls { display: flex; gap: .35rem; }
+.setting-controls input[type="text"] { font: .8rem/1.5 Consolas, monospace; }
+.setting-controls input[type="color"] { width: 2.4rem; height: 2.6rem; padding: .2rem; flex-shrink: 0; }
+.setting-controls button { padding: .3rem .6rem; }
+.export-panel { border-top: 1px solid #d5dce7; margin-top: 1rem; }
+.export-panel p { font-size: .85rem; }
+#export-scss { margin-top: .6rem; width: 100%; }
+.workspace { min-width: 0; padding: 1.5rem; }
+.preview-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+#status { margin: 0; font-size: .85rem; }
+.viewport-controls { display: flex; flex-wrap: wrap; gap: .3rem; }
+.viewport-controls button { font-size: .8rem; }
+.viewport-controls [aria-pressed="true"] { background: #172338; color: white; border-color: #172338; }
+.preview-note { color: #606e84; font-size: .8rem; }
+.preview-stage { overflow: auto; border: 1px solid #d5dce7; border-radius: 8px; background: #dfe5ef; }
+#preview { display: block; width: 100%; height: calc(100dvh - 200px); min-height: 500px; border: 0; background: white; margin-inline: auto; }
+#error { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 200px; overflow: auto; padding: 1rem; background: #fff0f2; color: #9c223c; border: 1px solid #e8bcc5; }
+[hidden] { display: none !important; }
+@media (max-width: 1000px) { .studio { grid-template-columns: 300px minmax(0, 1fr); } .settings, .workspace { padding: 1rem; } .studio-header > p { display: none; } }
+@media (max-width: 700px) { .studio { display: block; } .settings { height: auto; max-height: 52dvh; border-right: 0; border-bottom: 1px solid #d5dce7; } .studio-header { padding: .8rem 1rem; } .studio-header > a:last-child { font-size: .75rem; } .studio-brand small { display: none; } #preview { height: 75dvh; } }

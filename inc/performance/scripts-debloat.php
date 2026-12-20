@@ -40,7 +40,7 @@ function eisbulma_debloat_scripts()
     }
 
     // Only keep Boxtal scripts on checkout and cart pages
-    if (!is_checkout() && !is_cart()) {
+    if (!function_exists('is_checkout') || (!is_checkout() && !is_cart())) {
         wp_dequeue_script('bw_maplibre_gl');
         wp_deregister_script('bw_maplibre_gl');
     }

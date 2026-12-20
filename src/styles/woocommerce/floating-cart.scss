@@ -1,24 +1,61 @@
- @use "bulma/sass/utilities/mixins" as *;
+@use "bulma/sass/utilities/mixins" as *;
+@use "../bulma-setup/layers";
+
+#floating-cart-icon {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: layers.$cart-trigger-z;
+
+    .cart-count-badge {
+        right: -0.3rem;
+        top: -0.3rem;
+        border: 1px solid var(--bulma-scheme-invert);
+    }
+}
+
+#floating-cart-overlay {
+    --bulma-modal-background-background-color: rgba(var(--bulma-black-rgb), 0.4);
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: layers.$cart-overlay-z;
+    backdrop-filter: blur(2px);
+}
+
+.floating-cart-header {
+    border-bottom: 1px solid var(--bulma-border);
+}
+
+.cart-item .remove-cart-item {
+    top: 0;
+    right: 5px;
+    z-index: 10;
+}
 
 #floating-cart-panel {
     position: fixed;
     top: 0;
-    right: -350px;
+    right: 0;
     width: 350px;
     height: 100%;
-    background: white;
-    box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
-    z-index: 99999;
-    transition: right 0.3s ease;
+    background: var(--bulma-scheme-main);
+    box-shadow: -2px 0 10px rgba(var(--bulma-black-rgb), 0.1);
+    z-index: layers.$cart-panel-z;
+    transform: translateX(100%);
+    transition: transform 0.18s ease-out;
     overflow-y: auto;
-    @include mobile{
-    width: 100vw;
-    right: -100vw;
+    @include mobile {
+        width: 100vw;
+    }
+
+    &.is-active {
+        transform: translateX(0);
     }
 }
 
-#floating-cart-panel.is-active {
-    right: 0 !important;
+@media (prefers-reduced-motion: reduce) {
+    #floating-cart-panel { transition: none; }
 }
 
 .cart-item-quantity {
@@ -42,4 +79,23 @@
 // Cart count badge - hide when empty
 .cart-count-badge:empty {
     display: none !important;
+}
+
+#floating-cart-panel {
+    .cart-item-quantity,
+    .quantity-plus,
+    .quantity-minus {
+        height: var(--bulma-control-height);
+        min-height: 0;
+    }
+
+    .quantity-plus,
+    .quantity-minus {
+        width: var(--bulma-control-height);
+        padding: 0;
+
+        .icon {
+            margin-inline: 0;
+        }
+    }
 }

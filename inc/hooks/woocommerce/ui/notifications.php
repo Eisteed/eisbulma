@@ -44,7 +44,7 @@ add_action('woocommerce_before_single_product', function () {
 add_action('woocommerce_no_products_found', function () {
     $shop_url = wc_get_page_permalink('shop');
     echo '<div class="has-text-centered mt-5">
-        <a href="' . esc_url($shop_url) . '" class="button is-primary is-light">
+        <a href="' . esc_url($shop_url) . '" class="button is-secondary">
             ← Retour à la boutique
         </a>
     </div>';

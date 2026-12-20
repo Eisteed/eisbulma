@@ -63,7 +63,7 @@ function myshop_render_reviews_section()
             // formulaire (inchangé)
             comment_form([
                 'title_reply'          => esc_html__('Ajouter un avis', 'woocommerce'),
-                'class_submit'         => 'button is-link',
+                'class_submit'         => 'button is-primary',
                 'label_submit'         => esc_html__('Soumettre', 'woocommerce'),
                 'comment_notes_before' => '',
                 'title_reply_before'   => '<h4 class="title is-5 ">',

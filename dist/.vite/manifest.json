@@ -1,6 +1,15 @@
 {
+  "src/js/editor/gutenberg-bulma.js": {
+    "file": "assets/editor-3yg2B7VC.js",
+    "name": "editor",
+    "src": "src/js/editor/gutenberg-bulma.js",
+    "isEntry": true,
+    "css": [
+      "assets/editor-tn0RQdqM.css"
+    ]
+  },
   "src/js/main.js": {
-    "file": "assets/main-DhcUt2Ln.js",
+    "file": "assets/main-DRM-0zWC.js",
     "name": "main",
     "src": "src/js/main.js",
     "isEntry": true,
@@ -10,11 +19,11 @@
       "src/js/ui/embla-carousel.js"
     ],
     "css": [
-      "assets/main-C5YPGnT5.css"
+      "assets/main-DMVjKF59.css"
     ]
   },
   "src/js/styles/class-inject.js": {
-    "file": "assets/classInject-kpVNFZHT.js",
+    "file": "assets/classInject-2H5xdrEE.js",
     "name": "classInject",
     "src": "src/js/styles/class-inject.js",
     "isEntry": true

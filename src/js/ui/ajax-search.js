@@ -90,7 +90,7 @@
           }
           html += '<div class="media-content" style="overflow: hidden;"><div class="content">';
           html += `<p class="has-text-weight-semibold mb-1" style="word-wrap: break-word; overflow-wrap: break-word;">${result.title}</p>`;
-          html += `<p class="is-size-7 has-text-grey" style="word-wrap: break-word; overflow-wrap: break-word;">${result.excerpt}</p>`;
+          html += `<p class="is-size-7" style="word-wrap: break-word; overflow-wrap: break-word;">${result.excerpt}</p>`;
           html += '</div></div></article></a>';
         });
 
@@ -98,10 +98,10 @@
           html += '<hr class="dropdown-divider">';
           html += '<div class="dropdown-item"><div class="buttons is-centered">';
           if (response.data.page > 1) {
-            html += '<button class="button is-small is-primary pagination-previous">Previous</button>';
+            html += '<button type="button" class="button is-small is-secondary pagination-previous">Previous</button>';
           }
           if (response.data.page < response.data.max_num_pages) {
-            html += '<button class="button is-small is-primary pagination-next">Next</button>';
+            html += '<button type="button" class="button is-small is-secondary pagination-next">Next</button>';
           }
           html += '</div></div>';
         }

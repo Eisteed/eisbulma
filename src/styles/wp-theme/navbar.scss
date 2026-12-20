@@ -1,89 +1,234 @@
-@use "bulma/sass/utilities/mixins" as *;
+@use "bulma/sass/utilities/mixins";
+@use "../bulma-setup/breakpoints";
+@use "../bulma-setup/layers";
 
-// Custom Navbar Styles
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: layers.$site-header-z;
+  border-bottom: 1px solid var(--bulma-border-weak);
+  background: var(--bulma-scheme-main);
+  transform: translateY(0);
+  transition: transform 0.25s ease, visibility 0s;
 
-.navbar {
-  border-bottom: 1px solid var(--bulma-primary);
-}
-
-.navbar-brand {
-  max-height: var(--bulma-navbar-height);
-}
-
-.custom-logo-link {
-  display: flex;
-}
-
-#navigation-top-menu {
-  transition: transform 0.3s ease;
-}
-
-body.admin-bar #navigation-top-menu {
-  top: var(--wp-admin--admin-bar--height, 0px);
-}
-
-.navbar-item.search-bar {
-  @include touch {
-    display: flex;
-    justify-content: center;
+  &.is-scroll-hidden {
+    transform: translateY(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, visibility 0s 0.25s;
   }
-}
 
+  &.is-compact .navbar {
+    --bulma-navbar-height: 3.25rem;
+  }
 
-// Animations
+  .navbar>.container {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 18rem) auto;
+    align-items: center;
+    min-height: var(--bulma-navbar-height);
+    gap: 0.75rem;
+  }
 
-.navbar-item {
-  .icon:hover {
+  .navbar-brand {
+    align-items: center;
+    min-height: var(--bulma-navbar-height);
+  }
 
-    a  {
-      transition: transform 0.2s;
-      transform: scale(1.13);
+  .navbar-brand .custom-logo-link {
+    display: flex;
+    align-items: center;
+  }
+
+  .navbar-menu {
+    min-width: 0;
+  }
+
+  .header-mobile-actions {
+    display: none;
+  }
+
+  .header-desktop-actions {
+    display: flex;
+    align-items: center;
+  }
+
+  .header-icon-button {
+    position: relative;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+
+    svg {
+      width: 2rem; // 24 px
+      height: 2rem;
+      transition: all 0.1s ease-in-out;
+    }
+
+    &:hover {
+      svg {
+        transform: scale(1.1);
+      }
+
+    }
+  }
+
+  :is(a, button):focus-visible {
+    outline: 2px solid var(--bulma-primary);
+    outline-offset: 3px;
+  }
+
+  .header-search-panel {
+    min-width: 0;
+  }
+
+  .header-search {
+    --bulma-control-height: 2.25rem;
+    width: 100%;
+
+    input[type="search"] {
+      min-width: 0;
+    }
+
+    .button {
+      --bulma-button-padding-vertical: 0.375rem;
+      height: var(--bulma-control-height);
+    }
+  }
+
+  #search-dropdown {
+    display: block;
+  }
+
+  #search-dropdown>.dropdown-menu {
+    right: 0;
+    left: auto;
+    width: max(100%, 24rem);
+    max-width: calc(100vw - 2 * var(--eisbulma-page-gutter));
+  }
+
+  #search-dropdown .dropdown-content {
+    max-height: 65dvh;
+    overflow-y: auto;
+  }
+
+  .cart-count-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    display: grid;
+    min-width: 1.125rem;
+    height: 1.125rem;
+    place-items: center;
+    padding-inline: 0.25rem;
+    border-radius: var(--bulma-radius-rounded);
+    background: var(--bulma-primary);
+    color: var(--bulma-primary-invert);
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  // Keep nested WordPress dropdowns usable with pointer and keyboard.
+  .navbar-dropdown .has-dropdown {
+    padding: 0;
+  }
+
+  .navbar-dropdown .navbar-link {
+    width: 100%;
+  }
+
+  @include mixins.from(breakpoints.$navbar) {
+    .navbar-dropdown .has-dropdown>.navbar-dropdown {
+      display: none;
+      top: -0.5rem;
+      left: 100%;
+    }
+
+    .navbar-dropdown .has-dropdown:is(:hover, :focus-within)>.navbar-dropdown {
+      display: block;
+    }
+
+    .has-dropdown:focus-within>.navbar-dropdown {
+      display: block;
+    }
+  }
+
+  @include mixins.until(breakpoints.$navbar) {
+    .navbar>.container {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+
+    .navbar-brand {
+      width: 100%;
+    }
+
+    .header-mobile-actions {
+      display: flex;
+      flex: 1;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-desktop-actions {
+      display: none;
+    }
+
+    .navbar-burger {
+      flex-shrink: 0;
+      margin: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .navbar-menu {
+      margin: 0;
+      padding: 1rem 0;
+      box-shadow: none;
+      border-top: 1px solid var(--bulma-border-weak);
+    }
+
+    .navbar-menu.is-active {
+      max-height: calc(100dvh - var(--bulma-navbar-height) - var(--wp-admin--admin-bar--height, 0px));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+
+    .navbar-dropdown .navbar-dropdown {
+      position: static;
+    }
+
+    .header-search-panel {
+      display: none;
+      padding-bottom: 1rem;
+    }
+
+    &.is-search-open .header-search-panel {
+      display: block;
     }
   }
 }
 
-// Cart count badge - hide when empty
-.cart-count-badge:empty,
-.cart-count-badge[data-count="0"] {
+body.admin-bar .site-header {
+  top: var(--wp-admin--admin-bar--height, 32px);
+}
+
+@media (max-width: 600px) {
+  body.admin-bar .site-header {
+    top: 0;
+  }
+}
+
+.cart-count-badge:empty {
   display: none !important;
 }
 
+@media (prefers-reduced-motion: reduce) {
 
-// MULTI LEVEL DROPDOWN LAYOUT
-.navbar-item.is-hoverable:hover .navbar-dropdown .navbar-dropdown {
-  display: none;
-
-  @include touch {
-    display: contents !important;
+  .site-header,
+  .site-header.is-scroll-hidden {
+    transition: none;
   }
-}
-
-.navbar-dropdown .navbar-item.is-hoverable:hover>.navbar-dropdown {
-  display: block;
-}
-
-.navbar-dropdown .navbar-item .navbar-dropdown {
-  top: -10px;
-  left: 100%;
-  position: absolute;
-  z-index: 100;
-  display: none;
-  white-space: nowrap;
-
-  @include touch {
-    display: block;
-    top: 0px;
-  }
-}
-
-.navbar-dropdown .navbar-item.has-dropdown {
-  padding: 0;
-}
-
-.navbar-dropdown .navbar-item.has-dropdown>.navbar-link {
-  width: 100%;
-}
-
-.navbar-dropdown .navbar-item.has-dropdown>.navbar-link:not(.is-arrowless) {
-  padding-right: 2.5em;
 }

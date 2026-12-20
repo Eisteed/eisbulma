@@ -28,7 +28,7 @@ foreach ( $tabs as $key => $tab ) {
     $open  = ($i === 0 && $key === 'description') ? ' open' : '';
 
     echo '<details class="accordion-item mb-4"'.$open.'>';
-        echo '<summary class="button is-primary is-fullwidth is-justify-content-space-between" style="width:95%">';
+        echo '<summary class="button is-secondary is-fullwidth is-justify-content-space-between" style="width:95%">';
             echo '<span>'. wp_kses_post($label) .'</span>';
             echo '<span class="icon" aria-hidden="true">▾</span>';
         echo '</summary>';

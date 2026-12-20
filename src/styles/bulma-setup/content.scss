@@ -1,0 +1,20 @@
+// Native elements/content.scss settings. Keep native paragraph/list margins,
+// nested list markers and table borders; only expose useful editorial controls.
+$content-block-margin-bottom: 1em;
+$content-blockquote-background-color: var(--bulma-background);
+$content-blockquote-border-left: 5px solid var(--bulma-border);
+$content-blockquote-padding: 1.25em 1.5em;
+$content-pre-padding: 1.25em 1.5em;
+$content-table-cell-border: 1px solid var(--bulma-border);
+$content-table-cell-padding: 0.5em 0.75em;
+
+// Native base/generic.scss code settings.
+$code-size: 0.875em;
+$code-padding: 0.25em 0.5em 0.25em;
+$pre-font-size: 0.875em;
+$pre-padding: 1.25rem 1.5rem;
+
+// No native Sass settings for heading sizes, list indentation or link decoration.
+// extensions.scss bridges semantic headings to the configured Bulma scale.
+$h1-line-height: 1.125;
+$link-decoration: underline;

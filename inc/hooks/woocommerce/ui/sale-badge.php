@@ -22,5 +22,5 @@ add_filter('woocommerce_sale_flash', function ($html, $post, $product) {
         }
     }
 
-    return '<span class="onsale tag is-medium is-danger is-position-absolute">Promo ' . esc_html($percentage) . '</span>';
+    return '<span class="onsale tag is-medium is-tertiary is-position-absolute">Promo ' . esc_html($percentage) . '</span>';
 }, 10, 3);

@@ -19,8 +19,8 @@ add_action('woocommerce_before_shop_loop', function () {
     // Mobile filter toggle button
     echo '<div id="filterToggle" class="">
             <div class="is-hidden-desktop p-2 is-flex is-justify-content-center">
-                <button id="woo-filter-open" class="button is-primary is-light">
-                    <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="#000000" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"></path></svg></span>
+                <button type="button" id="woo-filter-open" class="button is-secondary">
+                    <span class="icon"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" viewBox="0 0 256 256"><path d="M40,88H73a32,32,0,0,0,62,0h81a8,8,0,0,0,0-16H135a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16Zm64-24A16,16,0,1,1,88,80,16,16,0,0,1,104,64ZM216,168H199a32,32,0,0,0-62,0H40a8,8,0,0,0,0,16h97a32,32,0,0,0,62,0h17a8,8,0,0,0,0-16Zm-48,24a16,16,0,1,1,16-16A16,16,0,0,1,168,192Z"></path></svg></span>
                     <span>' . esc_html__('Filters', 'eisbulma') . '</span>
                 </button>
             </div>
@@ -33,9 +33,9 @@ add_action('woocommerce_before_shop_loop', function () {
                 <aside id="woo-filters" class="column p-3 is-3-desktop is-full-mobile">
                     ' . woo_bulma_filters_markup() . '
                 </aside>
-                <div class="colum">
+                <div class="column">
                     <div id="woo-products">
-                        <div class="woo-products-inner">';
+                        <div class="woo-products-inner p-3">';
 }, 5);
 
 add_action('woocommerce_after_shop_loop', function () {
@@ -68,7 +68,7 @@ function woo_bulma_filters_markup()
 
     ob_start();
 ?>
-    <div class="woo-filter-box has-background-grey-lighter p-3">
+    <div class="woo-filter-box has-background-main-bis p-3">
         <div class="is-hidden-desktop is-flex is-justify-content-flex-end">
             <button id="woo-filter-close" class="delete" aria-label="close"></button>
         </div>
@@ -170,13 +170,14 @@ function woo_bulma_filters_markup()
             </div>
 
             <div class="control">
-                <button type="button" id="woo-filters-reset" class="button is-light ">
+                <button type="button" id="woo-filters-reset" class="button is-secondary is-soft">
                     <span class="icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="#000000" viewBox="0 0 256 256">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 256 256">
                             <path d="M88,104H40a8,8,0,0,1-8-8V48a8,8,0,0,1,16,0V76.69L62.63,62.06A95.43,95.43,0,0,1,130,33.94h.53a95.36,95.36,0,0,1,67.07,27.33,8,8,0,0,1-11.18,11.44,79.52,79.52,0,0,0-55.89-22.77h-.45A79.56,79.56,0,0,0,73.94,73.37L59.31,88H88a8,8,0,0,1,0,16Zm128,48H168a8,8,0,0,0,0,16h28.69l-14.63,14.63a79.56,79.56,0,0,1-56.13,23.43h-.45a79.52,79.52,0,0,1-55.89-22.77,8,8,0,1,0-11.18,11.44,95.36,95.36,0,0,0,67.07,27.33H126a95.43,95.43,0,0,0,67.36-28.12L208,179.31V208a8,8,0,0,0,16,0V160A8,8,0,0,0,216,152Z"></path>
                         </svg>
                     </span>
-                    <span><?php echo esc_html__('Reset', 'eisbulma'); ?></button></span>
+                    <span><?php echo esc_html__('Reset', 'eisbulma'); ?></span>
+                </button>
             </div>
         </form>
     </div>
@@ -324,31 +325,22 @@ function woo_bulma_filter_products()
     ob_start();
 
     if ($q->have_posts()) {
-        echo apply_filters('woocommerce_product_loop_start', '<div class="products grid is-gap-2 is-col-min-8">');
+        woocommerce_product_loop_start();
         while ($q->have_posts()) {
             $q->the_post();
             wc_get_template_part('content', 'product');
         }
-        echo apply_filters('woocommerce_product_loop_end', '</div>');
+        woocommerce_product_loop_end();
         // Simple pagination (AJAX aware)
         $big = 999999999; // need an unlikely integer
-        $pagination = paginate_links([
+        eisbulma_bulma_pagination([
             'base'      => str_replace($big, '%#%', esc_url(get_pagenum_link($big))),
             'format'    => '?paged=%#%',
             'current'   => max(1, $paged),
             'total'     => $q->max_num_pages,
-            'type'      => 'array',
             'prev_text' => '&laquo;',
             'next_text' => '&raquo;',
         ]);
-        if (is_array($pagination)) {
-            echo '<nav class="pagination is-centered" role="navigation" aria-label="pagination">';
-            echo '<ul class="pagination-list">';
-            foreach ($pagination as $pag) {
-                echo '<li>' . $pag . '</li>';
-            }
-            echo '</ul></nav>';
-        }
     } else {
         wc_no_products_found();
     }
